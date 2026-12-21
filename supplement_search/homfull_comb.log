@@ -1,0 +1,4 @@
+q=3: feasible x = [0, 1, 2, 5, 8, 9, 10]; undecided = none
+q=4: feasible x = [0, 1, 2, 7, 10, 15, 16, 17]; undecided = none
+q=5: feasible x = [0, 1, 2, 24, 25, 26]; undecided = none
+q=7: feasible x = [0, 1, 2, 48, 49, 50]; undecided = none

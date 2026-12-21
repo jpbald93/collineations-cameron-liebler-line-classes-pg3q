@@ -1,0 +1,6 @@
+x36 precheck1 range 0..149: rerun 84 survivors, shipped 84, equal=True
+x36 precheck2: rerun 50 survivors, shipped-in-range 50, equal=True
+x36 precheck3: rerun 42 survivors, shipped-in-range 42, equal=True
+x37 precheck1 range 0..149: rerun 37 survivors, shipped 37, equal=True
+x37 precheck2: rerun 0 survivors, shipped-in-range 0, equal=True
+x37 precheck3: rerun 0 survivors, shipped-in-range 0, equal=True

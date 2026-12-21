@@ -1,0 +1,812 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{compres}[theorem]{Computational result}
+\newcommand{\PG}{\mathrm{PG}}\newcommand{\PGL}{\mathrm{PGL}}\newcommand{\GF}{\mathrm{GF}}\newcommand{\PGaL}{\mathrm{P\Gamma L}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\st}{\mathrm{star}}\newcommand{\li}{\mathrm{line}}
+
+\title{Collineations of Cameron--Liebler line classes of $\PG(3,q)$}
+\author{Joshua Bald\thanks{ORCID 0009-0002-1317-6489. [Affiliation and e-mail to be added.]}}
+\date{Draft, 18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study which collineations of $\PG(3,q)$ can stabilise a Cameron--Liebler line class. The main tools are a pair of
+integer potentials on the points and planes, a second-moment identity for the pencil of planes through a line, and its
+consequence for lines on which a collineation acts regularly away from one point and one plane. For $q\ge5$ prime we
+show that a non-trivial class admitting a collineation of order $q$ has parameter $x=(q^2+1)/2$, the parameter of the
+Bruen--Drudge classes, unless $q\equiv1\pmod4$ and $x$ is one of a few explicit values coming from regular unipotent
+elements; for $q\equiv3\pmod4$ only $(q^2+1)/2$ is possible. The full group of elations with a given centre and axis
+($q$ odd) and the full group of homologies with a given centre and axis ($q\ge5$) stabilise only trivial classes. For
+semisimple collineations of prime order $r$ we obtain $r\mid x$ when $\mathrm{ord}_r(q)=4$ and congruences when
+$\mathrm{ord}_r(q)\in\{2,3\}$, and fixed-point-free involutions stabilise only trivial classes. As applications we
+reproduce by hand the known restrictions on collineations of classes in $\PG(3,7)$, and restrict the collineations of a
+putative class with parameter $36$ or $37$ in $\PG(3,9)$: it has no collineation of order $41$. Separately, and clearly
+marked as such, we report computer searches (without certificates) indicating that it has none of order $7$ or $13$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Cameron--Liebler line class, collineation, automorphism group, projective space.\\
+\textbf{MSC 2020:} 51E20, 05B25, 51A50.
+
+\section{Introduction}
+
+A \emph{Cameron--Liebler line class} with parameter $x$ in $\PG(3,q)$ is a set $\cL$ of lines meeting every line spread
+in exactly $x$ lines; then $|\cL|=x(q^2+q+1)$. Such classes were introduced by Cameron and Liebler [CL82] in their study
+of collineation groups with equally many orbits on points and on lines, and Penttila [Pe91] gave several equivalent
+characterisations. The complement of a class with parameter $x$ is a class with parameter $q^2+1-x$, and duality maps
+classes to classes with the same parameter. The \emph{trivial} classes are the empty set, the set $\st(P)$ of lines
+through a point, the set $\li(\pi)$ of lines in a plane, $\st(P)\cup\li(\pi)$ for $P\notin\pi$, and their complements;
+their parameters are $0,1,2$ and $q^2+1,q^2,q^2-1$, and every class with $x\le2$ is trivial. We call $x$
+\emph{trivial} if $x\in\{0,1,2,q^2-1,q^2,q^2+1\}$.
+
+Non-trivial classes exist: Bruen and Drudge [BD99] constructed classes with $x=(q^2+1)/2$ for every odd $q$, and
+further families have parameters $(q^2+1)/2$ [CP19], $(q^2-1)/2$ for $q\equiv5,9\pmod{12}$ [FMX15, DDMR16] and
+$(q+1)^2/3$ for $q\equiv2\pmod3$ [FMRXZ21]. On the other side, there are no non-trivial classes with $x\le q$
+[Me10], a bound later raised to roughly $q^{4/3}$ [Me14], and the modular equality of Gavrilyuk and Metsch [GM14] excludes many further parameters. Most known examples
+were constructed, or found by computer, as unions of orbits of a prescribed collineation group. It is therefore
+natural to ask which collineations can stabilise a non-trivial class at all: the answer limits the groups worth
+prescribing in a search, and the symmetry one may assume in a non-existence proof.
+
+Write $p$ for the characteristic. Every collineation of $\PG(3,q)$ of order $p$ that lies in $\PGL(4,q)$ is unipotent,
+with Jordan type $(2,1,1)$ (an elation), $(2,2)$, $(3,1)$ (if $p\ge3$) or $(4)$ (if $p\ge5$; a regular unipotent
+element). Our
+first result settles collineations of order $q$ for $q$ prime.
+
+\begin{theorem}\label{thm:main}
+Let $q\ge5$ be prime and let $\cL$ be a non-trivial Cameron--Liebler line class of $\PG(3,q)$ with parameter $x$,
+stabilised by a collineation $g$ of order $q$. Then $g$ is unipotent of type $(3,1)$ or $(4)$, and
+\begin{enumerate}[label=(\alph*)]
+\item if $g$ has type $(3,1)$, then $x=(q^2+1)/2$;
+\item if $g$ has type $(4)$, then $q\equiv1\pmod4$, and $x$ or $q^2+1-x$ equals $q(q+1-w)$ for an integer
+$2\le w\le q$ such that $q(3q+2)-(q+w)^2$ is a square not exceeding $w^2$.
+\end{enumerate}
+In particular, if $q\equiv3\pmod4$, then $x=(q^2+1)/2$.
+\end{theorem}
+
+The value $(q^2+1)/2$ is attained: the Bruen--Drudge classes admit $\mathrm{P}\Omega^-(4,q)$, whose unipotent elements
+have type $(3,1)$. The values in (b) are, for $q\le41$: $10,16$ ($q=5$), $52,65,105,118$ ($q=13$), $85,205$ ($q=17$),
+$261,581$ ($q=29$), $533,1149$ ($q=41$), and none for $q=37$. In $\PG(3,5)$ classes with $x=10$ and $16$ admitting an
+element of type $(4)$ exist; computer searches (Section~\ref{sec:comp}) indicate that $x=52$ for $q=13$ and $x=85$ for
+$q=17$ do not occur, and we do not know whether $x=65$ for $q=13$, or any of the values for $q\ge29$, occurs. We also show that a Sylow $p$-subgroup of the stabiliser of a non-trivial class has order $1$, $q$ or $q^2$, and
+order $q^2$ only when $x=(q^2+1)/2$ (Corollary~\ref{cor:sylow}); the Bruen--Drudge classes attain $q^2$.
+
+Our second result concerns two classical groups of perspectivities. For a point $C$ and a plane $H$, let $E(C,H)$
+(if $C\in H$) be the group of elations and $\mathcal H(C,H)$ (if $C\notin H$) the group of homologies with centre $C$
+and axis $H$; they have orders $q$ and $q-1$.
+
+\begin{theorem}\label{thm:persp}
+\begin{enumerate}[label=(\alph*)]
+\item If $q$ is odd and $E(C,H)$ stabilises $\cL$, then $x$ is trivial. In particular, for $q$ an odd prime every
+elation stabilises only trivial classes.
+\item If $q\ge5$ and $\mathcal H(C,H)$ stabilises $\cL$, then $x$ is trivial.
+\end{enumerate}
+\end{theorem}
+
+For semisimple collineations of prime order we prove the following (Section~\ref{sec:semisimple}).
+
+\begin{theorem}\label{thm:ss}
+Let $g\in\PGL(4,q)$ have prime order $r\nmid q(q-1)$, let $d=\mathrm{ord}_r(q)\in\{2,3,4\}$, and let $g$ stabilise $\cL$.
+\begin{enumerate}[label=(\alph*)]
+\item If $d=4$, then $r\mid x$.
+\item If $d=3$, then $g$ fixes exactly one point $P_0$ and one plane $H_0$, and $r$ divides the numbers of class lines
+through $P_0$ and in $H_0$.
+\item If $d=2$ and $g$ fixes every line of a line spread, then $x\in\{0,q^2+1\}$; if $d=2$ and $g$ fixes a line
+pointwise, then $x\equiv\chi(\ell_1)+\chi(\ell_2)\pmod r$ for its two fixed lines $\ell_1,\ell_2$.
+\end{enumerate}
+Moreover, for odd $q$ every fixed-point-free involution of $\PGL(4,q)$ stabilises only classes with $x\in\{0,q^2+1\}$,
+and a biaxial homology of odd prime order with axes $\ell_1,\ell_2$ forces $x\equiv\chi(\ell_1)+\chi(\ell_2)\pmod{q+1}$.
+\end{theorem}
+
+Here $\chi$ is the characteristic function of $\cL$. Section~\ref{sec:small} applies these results to $\PG(3,7)$,
+where they reproduce by hand the restrictions on collineations obtained with a computer in [B7a], and to $\PG(3,9)$,
+where the existence of classes with $x\in\{36,37\}$ is open [B9].
+
+The proofs rest on a potential formulation of a class (Section~\ref{sec:pot}): integers $k_P$ on points and $t_\pi$ on
+planes with $p(P,\pi)=k_P+t_\pi$ for every flag, where $p(P,\pi)$ is the number of class lines through $P$ in $\pi$.
+Besides linear relations, these satisfy a quadratic identity on every pencil of planes (Proposition~\ref{prop:pot}(e)).
+When a collineation is regular on the points of a line other than $P$ and on the planes through it other than $\pi$,
+the identity becomes the Diophantine equation
+\[ (s_P-x)^2+(n_\pi-x)^2=q^2x \]
+or its complementary form (Lemma~\ref{lem:homog}), where $s_P$ and $n_\pi$ count the class lines through $P$ and in
+$\pi$. Without regularity it becomes an inequality (Proposition~\ref{prop:flagineq}).
+
+\section{Potentials and the pencil identity}\label{sec:pot}
+
+Throughout, $\cL$ is a Cameron--Liebler line class of $\PG(3,q)$ with parameter $x$, $\chi(\ell)=[\ell\in\cL]$,
+$s_P=|\cL\cap\st(P)|$, $n_\pi=|\cL\cap\li(\pi)|$, and $p(P,\pi)$ is the number of class lines through $P$ in $\pi$
+for a flag $(P,\pi)$. We write $N_0=q^2+q+1$. The characteristic vector $\chi$ lies in the row space of the
+point--line incidence matrix [Pe91], so there are rational weights $w_P$ with $\chi(\ell)=\sum_{P\in\ell}w_P$ for every
+line $\ell$.
+
+\begin{lemma}\label{lem:w}
+$w_P=(s_P-x)/(q(q+1))$, $\sum_Pw_P=x$, and $\sum_{P\in\pi}w_P=n_\pi/(q+1)$ for every plane $\pi$. For a flag $(P,\pi)$,
+$p(P,\pi)=(s_P+n_\pi-x)/(q+1)$, and for a line $\ell$,
+$\sum_{P\in\ell}s_P=(q+1)(x+q\chi(\ell))=\sum_{\pi\supset\ell}n_\pi$.
+\end{lemma}
+\begin{proof}
+Summing $\chi$ over the lines through $P$ gives $s_P=(q^2+q)w_P+W$ with $W=\sum_Qw_Q$, and summing over all lines gives
+$|\cL|=N_0W$, so $W=x$. Summing over the lines of $\pi$ gives $n_\pi=(q+1)\sum_{P\in\pi}w_P$, and over the lines of
+$\pi$ through $P$ it gives $p(P,\pi)=qw_P+\sum_{Q\in\pi}w_Q$. The last two equalities follow from the line equation and
+from $\sum_{\pi\supset\ell}\sum_{Q\in\pi}w_Q=W+q\sum_{Q\in\ell}w_Q$.
+\end{proof}
+
+The flag formula is Penttila's [Pe91]. Since $p(P,\pi)$ is an integer, $s_P+n_\pi\equiv x\pmod{q+1}$ for every flag, and
+hence for every point $P$ and plane $\pi$ (two points lie in a common plane, and two planes meet). Fix an integer
+$\hat n\equiv n_\pi\pmod{q+1}$ and put
+\[ k_P=\frac{s_P-x+\hat n}{q+1},\qquad t_\pi=\frac{n_\pi-\hat n}{q+1},\qquad a=x-\hat n,\qquad b=\hat n . \]
+These are integers; changing $\hat n$ by $q+1$ shifts $k$ by $1$ and $t$ by $-1$.
+
+\begin{proposition}\label{prop:pot}
+\begin{enumerate}[label=(\alph*)]
+\item $p(P,\pi)=k_P+t_\pi$ for every flag $(P,\pi)$.
+\item $\sum_{P\in\ell}k_P=b+q\chi(\ell)$ and $\sum_{\pi\supset\ell}t_\pi=a+q\chi(\ell)$ for every line $\ell$.
+\item $\sum_{P\in\pi}k_P=(q+1)b+qt_\pi$ and $\sum_{\pi\ni P}t_\pi=(q+1)a+qk_P$.
+\item $\sum_{P\in\pi}(k_P+t_\pi)^2=n_\pi(n_\pi+q)$ for every plane $\pi$, and dually
+$\sum_{\pi\ni P}(k_P+t_\pi)^2=s_P(s_P+q)$ for every point $P$.
+\item \emph{(Pencil identity.)} For every line $\ell$,
+\[ (q+1)\Bigl(\sum_{\pi\supset\ell}t_\pi^2+\sum_{P\in\ell}k_P^2\Bigr)=a(a+q)+b(b+q)+q(q+1)^2\chi(\ell). \]
+Equivalently, $\sum_{\pi\supset\ell}n_\pi^2+\sum_{P\in\ell}(s_P-x)^2=(q+1)^3(x+q\chi(\ell))-(q+1)x(N_0-x)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a)--(c) are Lemma~\ref{lem:w} rewritten. (d) counts ordered pairs of class lines of $\pi$ by their common point, using
+(a); the second statement is dual. For (e), $\chi=\chi^2$ gives, for every plane,
+$n_\pi=\sum_{m\subset\pi}\bigl(\sum_{P\in m}w_P\bigr)^2=q\sum_{P\in\pi}w_P^2+n_\pi^2/(q+1)^2$, by Lemma~\ref{lem:w}. Summing
+over the $q+1$ planes through $\ell$, each point off $\ell$ is counted once and each point of $\ell$ is counted $q+1$
+times. Inserting $w_P=(s_P-x)/(q(q+1))$, $\sum_Pw_P^2=(|\cL|-x^2)/(q^2+q)$ (from the same computation over all lines) and
+$\sum_{\pi\supset\ell}n_\pi=(q+1)(x+q\chi(\ell))$ gives the second form; substituting $n_\pi=b+(q+1)t_\pi$,
+$s_P=a+(q+1)k_P$ and using (b) gives the first.
+\end{proof}
+
+\begin{remark}
+Reducing (e) modulo $q+1$ gives $x(x-1)+2\hat n(\hat n-x)\equiv0\pmod{q+1}$, a weak form of the modular equality
+$\binom x2+n_\pi(n_\pi-x)\equiv0\pmod{q+1}$ of [GM14]. For an affine class ($n_H=0$ for some plane $H$), (e) on a line of
+$H$ with $\hat n=0$ is the identity $(q+1)\sum_\sigma j_\sigma^2=x(x+q)$ over the parallel classes of planes through
+that line used in [B-aff].
+\end{remark}
+
+\section{Homogeneous lines}\label{sec:homog}
+
+\begin{definition}
+Let $P\in\ell\subset\pi$. The line $\ell$ is \emph{homogeneous for $(P,\pi)$} if $k$ is constant on the $q$ points of
+$\ell$ other than $P$ and $t$ is constant on the $q$ planes through $\ell$ other than $\pi$. This holds if some
+collineation stabilising $\cL$ fixes $P$ and $\pi$ and is transitive on both sets.
+\end{definition}
+
+\begin{lemma}\label{lem:homog}
+If $\ell$ is homogeneous for $(P,\pi)$, then
+\[ (s_P-x)^2+(n_\pi-x)^2=q^2x\ \text{ if }\ell\notin\cL,\qquad (s_P-x-q)^2+(n_\pi-x-q)^2=q^2(q^2+1-x)\ \text{ if }\ell\in\cL. \]
+In particular $x$, respectively $q^2+1-x$, is a sum of two squares.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:pot}(b), $k$ takes the value $\kappa=(b+q\chi(\ell)-k_P)/q$ on $\ell\setminus\{P\}$ and $t$ the
+value $\tau=(a+q\chi(\ell)-t_\pi)/q$ on the planes through $\ell$ other than $\pi$. Substituting these and
+$k_P=(s_P-x+\hat n)/(q+1)$, $t_\pi=(n_\pi-\hat n)/(q+1)$ into the pencil identity, the difference of its two sides is
+$1/q$ times the difference of the two sides of the stated equation, and $\hat n$ cancels (a direct expansion). The
+second equation is the first for the complementary class, which has parameter $q^2+1-x$ and counts
+$N_0-s_P$, $N_0-n_\pi$. Finally $q^2x$ is a sum of two squares if and only if $x$ is.
+\end{proof}
+
+Using $\sum k^2\ge(\sum k)^2/q$ over the $q$ points of $\ell$ other than $P$ (and the same for $t$) in place of
+homogeneity gives an inequality valid for every flag.
+
+\begin{proposition}\label{prop:flagineq}
+For every flag $(P,\pi)$: if $p(P,\pi)\le q$, then $(s_P-x)^2+(n_\pi-x)^2\le q^2x$; if $p(P,\pi)\ge1$, then
+$(s_P-x-q)^2+(n_\pi-x-q)^2\le q^2(q^2+1-x)$. Equality holds if and only if some line through $P$ in $\pi$ outside
+(respectively inside) $\cL$ is homogeneous for $(P,\pi)$.
+\end{proposition}
+\begin{proof}
+Let $\ell$ be a line through $P$ in $\pi$ with $\chi(\ell)=0$. By Proposition~\ref{prop:pot}(b) the $q$ values of $k$ on
+$\ell\setminus\{P\}$ have sum $b-k_P$, so their squares have sum at least $(b-k_P)^2/q$, with equality if and only if they
+are equal; likewise for $t$ on the planes through $\ell$ other than $\pi$. Inserting these lower bounds in the pencil
+identity on $\ell$ and simplifying as in Lemma~\ref{lem:homog} gives the first inequality. The second is the first for
+the complementary class.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:flagineq} is also useful computationally. Added as constraints (one pair per flag, reified on
+$p(P,\pi)\le q$ and $p(P,\pi)\ge1$) to an exact model of classes invariant under a given collineation, it decides cases
+that are otherwise out of reach: for an element of type $(3,1)$ in $\PG(3,7)$ and $x=24$, CP-SAT proves infeasibility in
+$6$\,s with these constraints and does not finish in $300$\,s without them.
+\end{remark}
+
+When the whole pencil at a flag is fixed, the arithmetic of Lemma~\ref{lem:homog} is decisive.
+
+\begin{lemma}[fixed pencils]\label{lem:pencil}
+Let $q$ be an odd prime, let $g\in\PGL(4,q)$ of order $q$ stabilise $\cL$, and let $(P,\pi)$ be a flag such that
+\begin{enumerate}[label=(\roman*)]
+\item $g$ fixes every line through $P$ in $\pi$, and every other line through $P$ or in $\pi$ lies in a
+$\langle g\rangle$-orbit of length $q$;
+\item at least $h$ of the lines through $P$ in $\pi$ are homogeneous for $(P,\pi)$ via $g$ (that is, $g$ fixes no other
+point of them and no other plane through them), where $h=q$, or $h=q-1$ and $q\ge5$.
+\end{enumerate}
+Then either $x$ is trivial, or
+\[ x=\frac{q^2+1}{2},\qquad p(P,\pi)=\frac{q+1}{2},\qquad\{s_P,n_\pi\}=\Bigl\{\frac{q+1}{2},\,q^2+\frac{q+1}{2}\Bigr\}, \]
+and some, but not all, of the homogeneous lines lie in $\cL$.
+\end{lemma}
+\begin{proof}
+Let $u=p(P,\pi)$, $s=s_P$, $n=n_\pi$. By (i), $s\equiv n\equiv u\pmod q$. Complementation maps
+$(x,s,n,u,\chi)$ to $(q^2+1-x,N_0-s,N_0-n,q+1-u,1-\chi)$ and preserves the hypotheses and the conclusion. If all
+homogeneous lines lie outside $\cL$, then $u\le q+1-h$ and the first equation of Lemma~\ref{lem:homog} holds; if all lie
+in $\cL$, we pass to the complement; otherwise both equations hold.
+
+Put $A=s-x$, $B=n-x$; as $s\equiv n\pmod q$, $A-B=qD$ with $D\in\mathbb Z$. When the first equation holds,
+$A+B=(q+1)u-x$ and $A^2+B^2=q^2x$, so $((q+1)u-x)^2+q^2D^2=2q^2x$ and $q\mid(q+1)u-x$. Writing $x=u+qy$,
+\[ (u-y)^2+D^2=2u+2qy,\qquad s,\ n=x+\tfrac q2(u-y\pm D). \]
+
+\emph{All homogeneous lines outside $\cL$.} Here $u\le q+1-h\le2$, and $u\le1$ if $h=q$; in both cases $2u/q<1$. From
+$s,n\ge0$ we get $\pm D\le u+y+2u/q$, so $|D|\le u+y$, and therefore $2u+2qy\le(u-y)^2+(u+y)^2$, that is,
+$y(q-y)\le u^2-u\le2$. If $1\le y\le q-1$, then $y(q-y)\ge q-1$, which exceeds $2$ for $q\ge5$, and exceeds $u^2-u=0$
+when $u\le1$. Hence $y\le0$ or $y\ge q$, so $x\le2$ or $x\ge q^2$, and $x$ is trivial.
+
+\emph{Mixed.} Subtracting the two equations of Lemma~\ref{lem:homog} and using $s+n=x+(q+1)u$ gives
+$x=u+q(q-1)/2$, so $y=(q-1)/2$. With $v=u-(q+1)/2$ the relation above becomes $v^2+D^2=q^2$, and
+$s,n=\tfrac12\bigl(N_0+(q+2)v\pm qD\bigr)$. If $v\neq0$, then $0<|v|\le(q-1)/2$ and
+$q|D|=q\sqrt{q^2-v^2}>q^2-v^2$, so $(q+2)|v|+q|D|>q^2+|v|(q+2-|v|)\ge q^2+q+1$; then one of $s,n$ is negative or exceeds
+$N_0$. Hence $v=0$ and $D=\pm q$, which is the stated conclusion.
+\end{proof}
+
+\section{Collineations of order $q$, $q$ prime}\label{sec:orderq}
+
+Let $q=p$ be prime. Then $\PGaL(4,q)=\PGL(4,q)$, and a collineation $g$ of order $p$ lifts to a unipotent matrix; put
+$N=g-I$. Its Jordan type is $(2,1,1)$, $(2,2)$, $(3,1)$ or $(4)$, and type $(4)$ has order $p$ only for $p\ge5$.
+
+\subsection{Elations}
+
+\begin{theorem}\label{thm:E}
+Let $q$ be odd, $C\in H$, and suppose that $E(C,H)$ stabilises $\cL$. Then $x$ is trivial.
+\end{theorem}
+\begin{proof}
+Take $\hat n=n_H$, so $t_H=0$, and put $d=p(C,H)=k_C$. The group fixes every point of $H$ and every plane through $C$,
+and is regular on the $q$ points other than $C$ of each line $\ell\ni C$, $\ell\not\subset H$, and on the $q$ planes
+other than $H$ through each line $m\subset H$, $C\notin m$. By Proposition~\ref{prop:pot}(b), $k$ takes the value
+$\kappa_0+\chi(\ell)$ on $\ell\setminus\{C\}$ and $t$ the value $\tau_0+\chi(m)$ on those planes, with
+$\kappa_0=(\hat n-d)/q$ and $\tau_0=(x-\hat n)/q$ integers.
+
+Let $m\subset H$ with $C\notin m$, and $\pi\neq H$ a plane through $m$. The points of $\pi\setminus m$ correspond to the
+$q^2$ lines through $C$ not in $H$, of which $\sigma=s_C-d$ are class lines. With $d_Q=p(Q,H)=k_Q$ for $Q\in H$ and
+$t=\tau_0+\chi(m)$, Proposition~\ref{prop:pot}(d) for $\pi$ reads
+\[ \sum_{Q\in m}(d_Q+t)^2+q^2(\kappa_0+t)^2+(2\kappa_0+2t+1)\sigma=(\hat n+(q+1)t)(\hat n+(q+1)t+q), \]
+and $\sum_{Q\in m}d_Q=n_H+q\chi(m)$; so $\sum_{Q\in m}d_Q^2$ depends only on $\chi(m)$. Summing over the $q^2$ lines of $H$
+not through $C$, of which $n_H-d$ are class lines, and using
+$\sum_{m\not\ni C}\sum_{Q\in m}d_Q^2=q\bigl(\sum_{Q\in H}d_Q^2-d^2\bigr)=q\bigl(n_H(n_H+q)-d^2\bigr)$, a direct
+computation gives
+\[ (q-1)(u-v)^2+(q+1)\bigl((q-1)d-q^2+x\bigr)^2=q^2\bigl(2x^2-2(q^2+1)x+q^2(q+1)\bigr), \]
+where $u=n_H-d$ and $v=\sigma$. The right side is negative for $(q+3)/2\le x\le q^2-(q+1)/2$, since the roots of
+$2x^2-2(q^2+1)x+q^2(q+1)$ lie in $\bigl((q+1)/2,(q+2)/2\bigr)$ and in the interval symmetric to it under
+$x\mapsto q^2+1-x$. So $x\le(q+1)/2$ or $q^2+1-x\le(q+1)/2$, and $x$ is trivial by [Me10].
+\end{proof}
+
+For $q=p$ every elation generates $E(C,H)$, which gives Theorem~\ref{thm:persp}(a).
+
+\subsection{Type $(2,2)$}
+
+\begin{theorem}\label{thm:u22}
+Let $q$ be an odd prime and $g$ unipotent of type $(2,2)$. Then $g$ stabilises only trivial classes.
+\end{theorem}
+\begin{proof}
+Here $\ell_0=\ker N=\operatorname{im}N$ is a line, fixed pointwise. A $g$-invariant plane contains $\operatorname{im}N$,
+so the fixed planes are the $q+1$ planes through $\ell_0$, and $u\mapsto\Pi_u=N^{-1}(u)$ is a bijection from the points
+of $\ell_0$ to these planes. A $g$-invariant line other than $\ell_0$ is $\langle v,Nv\rangle$ with $v\notin\ell_0$, so it
+passes through $u=\langle Nv\rangle$ and lies in $\Pi_u$; conversely every line through $u$ in $\Pi_u$ is fixed. Hence at
+the flag $(u,\Pi_u)$ the whole pencil is fixed, every other line through $u$ or in $\Pi_u$ lies in an orbit of length
+$q$, and each of the $q$ lines $M\neq\ell_0$ of the pencil is homogeneous via $g$: its only fixed point is $u$ and its
+only fixed plane is $\langle M,\ell_0\rangle=\Pi_u$. So Lemma~\ref{lem:pencil} applies with $h=q$ at every point
+$u\in\ell_0$.
+
+Suppose $x$ is non-trivial. Then $x=(q^2+1)/2$ and $p(u,\Pi_u)=(q+1)/2$ for every $u\in\ell_0$. But by
+Proposition~\ref{prop:pot}(a),(b) and the bijection $u\mapsto\Pi_u$,
+\[ \sum_{u\in\ell_0}p(u,\Pi_u)=\sum_{u\in\ell_0}k_u+\sum_{\Pi\supset\ell_0}t_\Pi=x+2q\chi(\ell_0), \]
+so $(q+1)^2/2=(q^2+1)/2+2q\chi(\ell_0)$, that is, $q=2q\chi(\ell_0)$, which is impossible.
+\end{proof}
+
+\subsection{Type $(3,1)$}
+
+\begin{theorem}\label{thm:u31}
+Let $q\ge5$ be prime and $g$ unipotent of type $(3,1)$ stabilising a non-trivial class $\cL$. Let
+$P_0=\ker N\cap\operatorname{im}N$ and $\pi_0=\ker N^2$. Then $x=(q^2+1)/2$, $p(P_0,\pi_0)=(q+1)/2$ and
+$\{s_{P_0},n_{\pi_0}\}=\{(q+1)/2,\,q^2+(q+1)/2\}$.
+\end{theorem}
+\begin{proof}
+A $g$-invariant $2$-space $U$ is either $\ker N$ or satisfies $NU=\langle Nu\rangle\subseteq U\cap\ker N\cap\operatorname{im}N
+=P_0$, so that $U\subseteq N^{-1}(P_0)=\pi_0$; both kinds pass through $P_0$ and lie in $\pi_0$. So the fixed lines are
+exactly the $q+1$ lines through $P_0$ in $\pi_0$. The fixed points are those of $\ker N$ and the fixed planes those
+containing $\operatorname{im}N$. A line $\ell$ through $P_0$ in $\pi_0$ other than $\ker N$ and $\operatorname{im}N$
+therefore has $P_0$ as its only fixed point and $\langle\ell,\operatorname{im}N\rangle=\pi_0$ as its only fixed plane, so
+it is homogeneous via $g$. Lemma~\ref{lem:pencil} with $h=q-1$ gives the result.
+\end{proof}
+
+\begin{remark}\label{rem:u31}
+For $q=3$ the conclusion also holds, by Drudge's classification of the classes of $\PG(3,3)$ [Dr99] (the only
+non-trivial parameter is $5=(9+1)/2$), or by solving the finite system in the proof. The proof uses only that
+$\langle g\rangle$ is regular on the relevant orbits, so for any odd prime power $q\ge5$ it applies to the group
+$U=\{I+aN+\tfrac{a^2}{2}N^2:a\in\GF(q)\}$, whose non-identity elements all have the same kernel, image and
+$\ker(\cdot-I)^2$ as $N$: a non-trivial class stabilised by $U$ has $x=(q^2+1)/2$.
+\end{remark}
+
+\subsection{Type $(4)$}
+
+\begin{theorem}\label{thm:u4}
+Let $q\ge5$ be prime and $g$ unipotent of type $(4)$ stabilising a non-trivial class $\cL$; let $P_0$, $\ell$, $\pi_0$ be
+its fixed point, line and plane. Then $q\equiv1\pmod4$, and, after replacing $\cL$ by its complement if necessary,
+$\ell\notin\cL$, $p(P_0,\pi_0)=q$, and $x=q(q+1-w)$ for some $2\le w\le q$ such that $(q+w)^2+D^2=q(3q+2)$ for an integer
+$D$ with $|D|\le w$; moreover $\{s_{P_0},n_{\pi_0}\}=\{\tfrac q2(2q+2-w\pm D)\}$.
+\end{theorem}
+\begin{proof}
+The lines through $P_0=\ker N$ correspond to the points of $V/P_0$, and the lines in $\pi_0=\ker N^3$ to the lines of
+$\pi_0$; on both, $g$ acts as a single Jordan block of size $3$. So $\ell=\ker N^2$ is the only fixed line through $P_0$
+and the only fixed line in $\pi_0$, the $q$ other lines through $P_0$ in $\pi_0$ form one orbit, and all other orbits
+on these lines have length $q$. Also $g$ is regular on $\ell\setminus\{P_0\}$ and on the planes through $\ell$ other
+than $\pi_0$ (these correspond to the points of $V/\ell$, where $g$ acts as a block of size $2$), so $\ell$ is
+homogeneous for $(P_0,\pi_0)$. With $c=\chi(\ell)$ we get $s_{P_0}\equiv n_{\pi_0}\equiv c\pmod q$ and
+$u=p(P_0,\pi_0)\in\{c,c+q\}$. Complementation preserves all of this and replaces $c$ by $1-c$, so let $c=0$.
+
+With $A,B,D$ as in the proof of Lemma~\ref{lem:pencil}, $q\mid(q+1)u-x$ and $u\in\{0,q\}$ give $x=qy$. If $u=0$, then
+$s_{P_0},n_{\pi_0}=\tfrac q2(y\pm D)\ge0$ gives $|D|\le y$, while $y^2+D^2=2qy$; so $y\ge q$ and $x$ is trivial. If
+$u=q$, then $s_{P_0},n_{\pi_0}=\tfrac q2(q+1+y\pm D)\le N_0$ gives $y+|D|\le q+1$, and $(q+1-y)^2+D^2=2qy$; with
+$w=q+1-y$ this is $(q+w)^2+D^2=q(3q+2)$ with $|D|\le w$, and $x$ is non-trivial exactly when $2\le w\le q$. Finally,
+$\gcd(q,3q+2)=1$; if $q\equiv3\pmod4$, the prime $q$ divides $q(3q+2)$ exactly once, so $q(3q+2)$ is not a sum of two
+squares.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorems~\ref{thm:E} and~\ref{thm:u22}, $g$ is not of type $(2,1,1)$ or $(2,2)$; Theorems~\ref{thm:u31}
+and~\ref{thm:u4} give (a) and (b).
+\end{proof}
+
+\begin{corollary}\label{cor:sylow}
+Let $q\ge5$ be prime, $\cL$ a non-trivial class, and $P$ a Sylow $p$-subgroup of its stabiliser in $\PGL(4,q)$. Then
+$|P|\in\{1,q,q^2\}$. If $|P|>1$, either all non-identity elements of $P$ have type $(3,1)$, $x=(q^2+1)/2$, and they all
+have the same flag $(P_0,\pi_0)$ and fix exactly the lines through $P_0$ in $\pi_0$; or $|P|=q$, $P$ is generated by an
+element of type $(4)$, and $x$ is as in Theorem~\ref{thm:u4}.
+\end{corollary}
+\begin{proof}
+For $q\ge5$, $(q^2+1)/2\equiv(q+1)/2\not\equiv0,1\pmod q$, so by Theorems~\ref{thm:E}--\ref{thm:u4} all non-identity
+elements of $P$ have type $(3,1)$, or all have type $(4)$. Let $z\in Z(P)$ have order $p$; every element of $P$ commutes
+with $z$ and so preserves the subspaces $\ker(z-1)^i$ and $\operatorname{im}(z-1)^i$.
+
+Type $(3,1)$: $P$ fixes $P_0=P_0(z)$, $\pi_0=\pi_0(z)$, $\ker(z-1)$ and $\operatorname{im}(z-1)$, and acts on the pencil of
+lines through $P_0$ in $\pi_0$, a projective line over $\GF(q)$, as a $p$-group fixing two of its points. A non-trivial
+$p$-element of $\PGL(2,q)$ fixes exactly one point, so $P$ fixes every line of the pencil. An element $h\in P$ of type
+$(3,1)$ fixes exactly the lines through $P_0(h)$ in $\pi_0(h)$, so $P_0(h)=P_0$ and $\pi_0(h)=\pi_0$, and $h\neq1$ fixes no
+line through $P_0$ outside $\pi_0$. Thus $P$ acts semiregularly on these $q^2$ lines, and $|P|$ divides $q^2$.
+
+Type $(4)$: $P$ fixes the fixed point $P_0$ and the fixed line $\ell$ of $z$, and every $h\neq1$ in $P$ fixes no point of
+$\ell$ other than $P_0$; so $P$ is semiregular on these $q$ points and $|P|=q$.
+\end{proof}
+
+The bound is attained: the Bruen--Drudge classes admit $\mathrm{P}\Omega^-(4,q)\cong\mathrm{PSL}(2,q^2)$, whose Sylow
+$p$-subgroups have order $q^2$.
+
+\begin{remark}\label{rem:q13}
+Theorem~\ref{thm:u4} leaves, for $q=13$, the parameters $52$ and $65$ (and their complements). By the theorem, a class
+with $x=52$ (respectively $65$) and an element $g$ of type $(4)$ has, up to duality, $s_{P_0}=130$ and $n_{\pi_0}=104$
+(respectively $169$ and $78$), and by Lemma~\ref{lem:homog} and Proposition~\ref{prop:pot}(b) the values $s_R$ for $R\in\ell$
+and $n_\sigma$ for $\sigma\supset\ell$ are then forced as well. In a basis with $g=\exp(N)$, $Ne_i=e_{i+1}$, the unipotent part of the centraliser of
+$g$ is $\{I+bN+cN^2+dN^3\}$, and multiplying such an element by $g^{-b}$ gives an elation, an element of type $(2,2)$, or
+the identity. Hence the stabiliser $S$ of the class meets the centraliser only in $\langle g\rangle$, and
+$S\cap N(\langle g\rangle)=\langle g\rangle\rtimes\langle s\rangle$ where, by the Schur--Zassenhaus theorem, $s$ may be
+conjugated by an element centralising $g$ into the torus $T=\{\mathrm{diag}(1,\lambda,\lambda^2,\lambda^3)\}$; its order
+divides $12$. The computer searches for $x\in\{52,65\}$, and for $x=85$ when $q=17$, are reported in
+Section~\ref{sec:comp} (Computational results~\ref{cr:type4} and~\ref{cr:torus}).
+\end{remark}
+
+\section{Homologies}\label{sec:hom}
+
+\subsection{Transversals and biaxial homologies}
+
+\begin{lemma}\label{lem:trans}
+For skew lines $\ell_1,\ell_2$, the number of class lines meeting both is $x+q(\chi(\ell_1)+\chi(\ell_2))$.
+\end{lemma}
+\begin{proof}
+$P\mapsto\langle P,\ell_2\rangle$ is a bijection from the points of $\ell_1$ to the planes through $\ell_2$, and a line
+meeting both lies in exactly one pencil $(P,\langle P,\ell_2\rangle)$, all of whose lines meet $\ell_2$. So the count is
+$\sum_{P\in\ell_1}(k_P+t_{\langle P,\ell_2\rangle})=(b+q\chi(\ell_1))+(a+q\chi(\ell_2))$.
+\end{proof}
+
+\begin{theorem}\label{thm:biax}
+Let $g=\mathrm{diag}(1,1,\mu,\mu)$, with $\mu$ of prime order $r\mid q-1$, stabilise $\cL$; $g$ fixes the skew lines
+$\ell_1,\ell_2$ pointwise.
+\begin{enumerate}[label=(\alph*)]
+\item If $r$ is odd, the class lines meeting $\ell_1$ and $\ell_2$ are all lines through a set of points of $\ell_1$, or
+all lines through a set of points of $\ell_2$, and $x\equiv\chi(\ell_1)+\chi(\ell_2)\pmod{q+1}$.
+\item If $r=2$, there are integers $0\le\alpha,\beta\le q+1$ with
+$(q+1-2\alpha)(q+1-2\beta)=(q+1)^2-2x-2q(\chi(\ell_1)+\chi(\ell_2))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $P\in\ell_1$ and $Q\in\ell_2$, $g$ fixes $P$ and $Q$ and has orbits of length $r$ on the other points of $PQ$, so
+Proposition~\ref{prop:pot}(b) gives $\chi(PQ)\equiv k_P+k_Q-\hat n\pmod r$. If $r\ge3$, the difference of two rows of the
+$0/1$ matrix $(\chi(PQ))_{P,Q}$ is constant modulo $r$ with entries in $\{-1,0,1\}$, hence constant; so all rows are
+equal, or every row is constant. The count of Lemma~\ref{lem:trans} is then a multiple of $q+1$. If $r=2$, then
+$\chi(PQ)\equiv f(P)+f'(Q)\pmod2$, and with $\alpha=|f^{-1}(1)|$, $\beta=|f'^{-1}(1)|$ the count is
+$(q+1)(\alpha+\beta)-2\alpha\beta$.
+\end{proof}
+
+\subsection{The full homology group}
+
+Let $C\notin H$ and let $\mathcal H(C,H)$, cyclic of order $q-1$, stabilise $\cL$. It fixes $C$, every point of $H$,
+every line through $C$, every line of $H$, every plane through $C$ and $H$, and is regular on the $q-1$ points of each
+line $CQ$ ($Q\in H$) other than $C,Q$. Write $T\subseteq H$ for the traces of the class lines through $C$, $S$ for the
+class lines in $H$, $d_Q$ for the number of lines of $S$ through $Q\in H$, $e_m=|T\cap m|$ for a line $m\subset H$, and
+take $\hat n=n_H$, $K=k_C$.
+
+\begin{lemma}\label{lem:homflag}
+For a flag $(Q,m)$ of $H$, the $q-1$ lines through $Q$ in $\langle C,m\rangle$ other than $CQ$ and $m$ form one orbit;
+let $z(Q,m)=1$ if they are class lines and $0$ otherwise. Put $a(Q)=d_Q-[Q\in T]$ and $b(m)=e_m-[m\in S]$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $a(Q)+b(m)=K+(q-1)z(Q,m)$ for every flag $(Q,m)$ of $H$;
+\item $(q-1)\bigl(\sum_{m\ni Q}z(Q,m)-[Q\in T]\bigr)=x-n_H+q\,a(Q)$ for every point $Q$ of $H$;
+\item $(q-1)\bigl(\sum_{Q\in m}z(Q,m)-[m\in S]\bigr)=n_H-(q+1)K+q\,b(m)$ for every line $m$ of $H$.
+\end{enumerate}
+If $q\ge5$, then $a$ takes values in $\{\alpha_0,\alpha_0+q-1\}$ and $b$ in $\{\beta_0,\beta_0+q-1\}$ for some
+integers $\alpha_0,\beta_0$; writing $a(Q)=\alpha_0+(q-1)\varepsilon_Q$, $b(m)=\beta_0+(q-1)\eta_m$, $E=\{Q:\varepsilon_Q=1\}$,
+$H_1=\{m:\eta_m=1\}$, there are integers $c_0,\mu,\mu'$ with $z(Q,m)=\varepsilon_Q+\eta_m-c_0$ on flags,
+$[Q\in T]=\varepsilon_Q+|\{m\in H_1:Q\in m\}|-\mu$, and $[m\in S]=\eta_m+|E\cap m|-\mu'$.
+\end{lemma}
+\begin{proof}
+(a) is Proposition~\ref{prop:pot}(a) for the flag $(Q,\langle C,m\rangle)$: the pencil consists of $CQ$, $m$ and the orbit;
+$k_Q=d_Q$, and $t_{\langle C,m\rangle}=e_m-K$ by the flag $(C,\langle C,m\rangle)$. (b) counts the class lines through $Q$
+and compares with $s_Q=x-n_H+(q+1)d_Q$; (c) counts the class lines in $\langle C,m\rangle$ and compares with
+$n_{\langle C,m\rangle}=n_H+(q+1)(e_m-K)$. As the incidence graph of $H$ is connected, (a) makes $a$ constant modulo $q-1$;
+its range lies in $[-1,q+1]$, of length $q+2<2(q-1)$ for $q\ge5$. The same holds for $b$. Then (a) gives $z$, and
+substituting into (b) and (c) gives the last two formulas.
+\end{proof}
+
+\begin{theorem}\label{thm:homfull}
+If $q\ge5$ and $\mathcal H(C,H)$ stabilises $\cL$, then $x$ is trivial.
+\end{theorem}
+\begin{proof}
+Write $\deg(Q)=|\{m\in H_1:Q\in m\}|$. Counting the lines of $S$ through $Q$ with the formula for $[m\in S]$ gives
+$d_Q=\deg(Q)+|E|+q\varepsilon_Q-(q+1)\mu'$, while $d_Q=a(Q)+[Q\in T]=\alpha_0+q\varepsilon_Q+\deg(Q)-\mu$; so
+$\alpha_0=|E|-(q+1)\mu'+\mu$. Also $n_H=|S|=|H_1|+(q+1)|E|-N_0\mu'$, and Lemma~\ref{lem:homflag}(b) gives
+$x=n_H-q\alpha_0+(q-1)\mu-(q^2-1)c_0$. Together,
+\[ x=|E|+|H_1|-\mu-\mu'-(q^2-1)c_0. \tag{$*$} \]
+What remains of Lemma~\ref{lem:homflag} are the conditions
+(i) $\varepsilon_Q+\deg(Q)-\mu\in\{0,1\}$ for every point $Q$ of $H$,
+(ii) $\eta_m+|E\cap m|-\mu'\in\{0,1\}$ for every line $m$ of $H$, and
+(iii) $\varepsilon_Q+\eta_m-c_0\in\{0,1\}$ for every flag of $H$.
+Replacing $E,H_1$ by their complements and $(c_0,\mu,\mu')$ by $(1-c_0,q+1-\mu,q+1-\mu')$ preserves (i)--(iii) and turns
+$(*)$ into $q^2+1-x$. By (iii), $c_0\in\{-1,0,1,2\}$, with $c_0=-1$ only if $E=H_1=\emptyset$ and $c_0=2$ only for
+the complementary configuration. So we may assume $c_0\in\{-1,0\}$; then (iii) says that no point of $E$ lies on a line
+of $H_1$.
+
+We use two facts about $\PG(2,q)$. (F1) A set of $k$ points meeting every line in $\mu$ or $\mu+1$ points satisfies
+$k^2-(2\mu(q+1)+1)k+\mu(\mu+1)N_0=0$, whose discriminant is $1-4\mu q(q-\mu)$; so $\mu\in\{0,q\}$ and the set is empty, a
+point, the complement of a point, or everything. (F2) An arc of $k$ points meets $k(q+1)-k(k-1)/2$ lines, and dually.
+
+If $E=\emptyset$, (i) says that every point lies on $\mu$ or $\mu+1$ lines of $H_1$, so by (F1) $H_1$ is empty, one
+line, all lines but one, or all lines; (ii) then fixes $\mu'$, and $(*)$ gives $x\in\{0,1,2\}$ in the first two cases
+and $x\in\{q^2-1,q^2,q^2+1\}$ in the last two. The case $H_1=\emptyset$ is dual, and this covers $c_0=-1$. So let
+$E\neq\emptyset\neq H_1$ and $c_0=0$. A point of $E$ lies on no line of $H_1$, so (i) gives $\mu\in\{0,1\}$; dually
+$\mu'\in\{0,1\}$. If $\mu'=0$, every line meets $E$ in at most one point, so $|E|=1$; if $\mu'=1$, $E$ is an arc and
+$H_1$ is the set of lines missing $E$. Dually, $\mu=0$ gives $|H_1|=1$, and $\mu=1$ makes $H_1$ a set of lines, no three
+concurrent, covering every point outside $E$.
+\begin{itemize}
+\item $\mu=\mu'=0$: $E=\{P\}$, $H_1=\{m_0\}$ with $P\notin m_0$, and $x=2$.
+\item $\mu'=0$, $\mu=1$: $h=|H_1|$ lines cover the $q^2+q$ points other than $P$, so by (F2)
+$h^2-(2q+3)h+2q^2+2q=0$, whose discriminant $-4q^2+4q+9$ is negative. The case $\mu'=1$, $\mu=0$ is dual.
+\item $\mu=\mu'=1$: with $k=|E|$ and $h=|H_1|$, (F2) gives $k(q+1)-k(k-1)/2+h=N_0=h(q+1)-h(h-1)/2+k$. The difference
+is $(k-h)(2q+1-k-h)/2$. If $k=h$, then $k^2-(2q+5)k+2q^2+2q+2=0$, with discriminant $-4q^2+12q+17<0$ for $q\ge5$. If
+$k+h=2q+1$, then $h^2-(2q+1)h+2q^2-2q=0$, with discriminant $-4q^2+12q+1<0$ for $q\ge4$.
+\end{itemize}
+Hence $x\in\{0,1,2\}$, or $x\in\{q^2-1,q^2,q^2+1\}$ by complementation.
+\end{proof}
+
+\begin{remark}
+For $q=3$ the last case has the solution $k=4$, $h=3$, a conic and its three skew lines, giving $x=5$; a class of
+$\PG(3,3)$ with $x=5$ stabilised by $\mathcal H(C,H)$ exists. For $q=4$ a hyperoval and its six skew lines satisfy
+(i)--(iii) with $x=10$, but there Lemma~\ref{lem:homflag} does not give the two-value structure.
+\end{remark}
+
+\section{Semisimple elements of order prime to $q(q-1)$}\label{sec:semisimple}
+
+\begin{lemma}\label{lem:orbit}
+Let $g$ stabilise $\cL$ and fix a line $\ell$, and let $r$ be a prime dividing $q+1$ ($q$ odd if $r=2$).
+\begin{enumerate}[label=(\roman*)]
+\item If every $\langle g\rangle$-orbit on the points of $\ell$ has length divisible by $r$, then $n_\pi\equiv\chi(\ell)$
+and $s_P\equiv x-\chi(\ell)\pmod r$ for all planes $\pi$ and points $P$.
+\item If every orbit on the planes through $\ell$ has length divisible by $r$, then $n_\pi\equiv x-\chi(\ell)\pmod r$
+for all planes $\pi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$k$ is constant on orbits, so $r\mid\sum_{P\in\ell}k_P=\hat n+q\chi(\ell)\equiv\hat n-\chi(\ell)\pmod r$; and
+$n_\pi\equiv\hat n$, $s_P\equiv x-\hat n\pmod r$ because $r\mid q+1$. (ii) is dual.
+\end{proof}
+
+Let $g\in\PGL(4,q)$ have prime order $r\nmid q(q-1)$, and $d=\mathrm{ord}_r(q)\in\{2,3,4\}$. A lift $A$ can be chosen
+with $A^r=I$.
+
+\begin{theorem}\label{thm:A}
+If $d=4$, then $r\mid x$ and $r\mid q^2+1-x$.
+\end{theorem}
+\begin{proof}
+The minimal polynomial of $A$ is irreducible of degree $4$, so $g$ fixes no line and all line orbits have length $r$.
+Hence $r\mid|\cL|=x(q^2+q+1)$, and $r\nmid q^2+q+1$ because $r\mid q^2+1$.
+\end{proof}
+
+\begin{theorem}\label{thm:B}
+If $d=3$, then $g$ fixes exactly one point $P_0$ and one plane $H_0$, $P_0\notin H_0$, and no line. Moreover
+$s_{P_0}\equiv n_{H_0}\equiv0\pmod r$, $s_{P_0}+n_{H_0}\equiv x\pmod{q+1}$, and
+$\binom x2+n_{H_0}(n_{H_0}-x)\equiv0\pmod{q+1}$. If $s_{P_0}=N_0$ (respectively $n_{H_0}=N_0$), then
+$\cL\setminus\st(P_0)$ (respectively $\cL\setminus\li(H_0)$) is a $g$-invariant class with parameter $x-1$.
+\end{theorem}
+\begin{proof}
+$A=1\oplus B$ with $B$ irreducible on a $3$-space $W$; the invariant subspaces are sums of $\langle v_0\rangle$ and $W$,
+so $g$ fixes no line and all other points, lines and planes lie in orbits of length $r$. The orbits of lines through
+$P_0$ and in $H_0$ give the divisibilities; the residue relation of Section~\ref{sec:pot} and [GM14] give the rest; and
+a class containing a class with parameter $1$ differs from it by a class.
+\end{proof}
+
+\begin{theorem}\label{thm:C}
+Let $d=2$ and $r$ odd. Up to conjugacy $A$ is one of
+\begin{itemize}
+\item[(C1)] $I_2\oplus B$, fixing a line $\ell_1$ pointwise and a skew line $\ell_2$; then
+$x\equiv\chi(\ell_1)+\chi(\ell_2)\pmod r$;
+\item[(C2)] $B\oplus B'$ with different eigenvalue pairs ($r\ge5$), fixing two skew lines $\ell_1,\ell_2$; then
+$\chi(\ell_1)=\chi(\ell_2)=c$, $x\equiv2c\pmod r$, and $r(q+1)\mid a(a+q)+b(b+q)+q(q+1)^2c$;
+\item[(C3)] $B\oplus B$, a $\GF(q^2)$-scalar fixing every line of a regular spread; then $x\in\{0,q^2+1\}$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(C1) $g$ fixes no point of $\ell_2$ and no plane through $\ell_1$, so Lemma~\ref{lem:orbit}(i) on $\ell_2$ and (ii) on
+$\ell_1$ give $\hat n\equiv\chi(\ell_2)$ and $x-\hat n\equiv\chi(\ell_1)$. (C2) Lemma~\ref{lem:orbit}(i) on both lines gives
+$\chi(\ell_1)\equiv\chi(\ell_2)$, and (ii) gives $x\equiv2c$; all orbits in the pencil identity on $\ell_1$ have length
+$r$. (C3) follows from Theorem~\ref{thm:spread}.
+\end{proof}
+
+\begin{theorem}\label{thm:spread}
+Let $g$ stabilise $\cL$ and fix every line of a line spread $\mathcal S$, and let a prime $r\mid q+1$ divide the length of
+every $\langle g\rangle$-orbit on points ($q$ odd if $r=2$). Then $x\in\{0,q^2+1\}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:orbit}(i), $\chi(\ell)\equiv\hat n\pmod r$ for every $\ell\in\mathcal S$, so either all lines of
+$\mathcal S$ are in $\cL$ or none is, and $x=|\cL\cap\mathcal S|\in\{0,q^2+1\}$.
+\end{proof}
+
+\begin{corollary}\label{cor:fpf}
+For odd $q$, a fixed-point-free involution of $\PGL(4,q)$ stabilises only classes with $x\in\{0,q^2+1\}$.
+\end{corollary}
+\begin{proof}
+A lift satisfies $A^2=\lambda I$ with $\lambda$ a non-square, so $A$ is a $\GF(q^2)$-scalar; it fixes the lines of a
+regular spread and all its point orbits have length $2$.
+\end{proof}
+
+Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C}, \ref{thm:biax} and Corollary~\ref{cor:fpf} prove Theorem~\ref{thm:ss}.
+
+\section{Small fields}\label{sec:small}
+
+\subsection{$q=7$}
+For $q=7$ the non-trivial parameters not excluded by published results are $18,21,24,25$ up to complements, and $25$
+occurs [BD99]. With the help of a computer, [B7a] shows that classes with $x\in\{18,21,24\}$ have trivial stabiliser,
+that only trivial classes admit an element of order $19$, and that an element of order $5$ or $7$ forces $x=25$. The
+prime orders in $\PGL(4,7)$ are $2,3,5,7,19$. Our results give by hand:
+\begin{itemize}
+\item order $5$ ($\mathrm{ord}_5(7)=4$): $5\mid x$ by Theorem~\ref{thm:A}, so $x=25$;
+\item order $7$: $x=25$ by Theorem~\ref{thm:main}, as $7\equiv3\pmod4$;
+\item order $19$ ($\mathrm{ord}_{19}(7)=3$): Theorem~\ref{thm:B} and the modular equality leave only $x=18$ with
+$s_{P_0}=n_{H_0}=57$; then $\st(P_0)\cup\li(H_0)\subseteq\cL$, and removing it leaves a class with $x=16$, which does not
+exist in $\PG(3,7)$ [B7c];
+\item order $2$: fixed-point-free involutions are excluded by Corollary~\ref{cor:fpf}; order $3$: biaxial homologies
+satisfy $x\equiv\chi(\ell_1)+\chi(\ell_2)\pmod8$, which excludes $x=21$.
+\end{itemize}
+Homologies and biaxial involutions, and the remaining elements of order $3$, are not decided by our methods.
+
+\subsection{$q=9$}
+Whether $\PG(3,9)$ contains a class with $x=36$ or $37$ is open [B9]. The prime orders in $\PGL(4,9)$ are
+$2,3,5,7,13,41$, and the theorems above give:
+\begin{itemize}
+\item order $41$ ($\mathrm{ord}_{41}(9)=4$): excluded, since $41\nmid36,37$;
+\item order $5$ ($\mathrm{ord}_5(9)=2$): type (C3) is excluded, and type (C2) for $x=36$; type (C1) requires exactly one
+of $\ell_1,\ell_2$ in $\cL$ for $x=36$ and both for $x=37$;
+\item order $2$: fixed-point-free involutions are excluded. For a biaxial involution, Theorem~\ref{thm:biax}(b) with
+$q=9$ reads $(5-\alpha)(5-\beta)=7-\tfrac92(\chi(\ell_1)+\chi(\ell_2))$ for $x=36$ and
+$(5-\alpha)(5-\beta)=\tfrac{13}2-\tfrac92(\chi(\ell_1)+\chi(\ell_2))$ for $x=37$; so for $x=36$ both axes are class lines
+and $\{\alpha,\beta\}=\{3,6\}$ (up to complementing both sets), and for $x=37$ exactly one axis is a class line and
+$\{\alpha,\beta\}=\{3,4\}$. In the proof of Theorem~\ref{thm:biax}(b) the $100$ transversals of the axes are all fixed and
+determined by the two sets, and up to the normaliser this leaves $2$ configurations for $x=36$ and $4$ for $x=37$
+(see below);
+\item order $3$: the elation group $E(C,H)$ (order $9$) and the group $U$ of Remark~\ref{rem:u31} (order $9$) are
+excluded, since $(81+1)/2=41$;
+\item orders $13$ and $7$ ($\mathrm{ord}(9)=3$): Theorem~\ref{thm:B} leaves, for $x=36$, $(s_{P_0},n_{H_0})\in\{(26,0),(0,26)\}$
+for order $13$ and $\{(56,0),(0,56),(70,56),(56,70)\}$ for order $7$; for $x=37$ and order $7$ it leaves $(56,21)$,
+$(21,56)$ and two cases in which $\mathrm{star}(P_0)$ or $\mathrm{line}(H_0)$ lies in $\cL$ and removing it leaves an
+invariant class with $x=36$ and $n_{H_0}=0$ or $s_{P_0}=0$. The cases with $n_{H_0}=0$ or $s_{P_0}=0$ are affine classes
+or their duals, and these were excluded in [B-aff].
+\end{itemize}
+The remaining cases were searched by computer; the results, which are not certified, are collected in
+Section~\ref{sec:comp}.
+
+Table~\ref{tab:q9} summarises the status for $q=9$.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+order & type & $x=36$ & $x=37$\\
+\midrule
+$41$ & & excluded (Thm.~\ref{thm:A}) & excluded (Thm.~\ref{thm:A})\\
+$13$ & & excluded (CR~\ref{cr:q9small})$^*$ & excluded (CR~\ref{cr:q9small})$^*$\\
+$7$ & & excluded (CR~\ref{cr:q9ord7})$^*$ & excluded (CR~\ref{cr:q9ord7})$^*$\\
+$5$ & (C3) & excluded (Thm.~\ref{thm:spread}) & excluded (Thm.~\ref{thm:spread})\\
+ & (C2) & excluded (Thm.~\ref{thm:C}) & excluded (CR~\ref{cr:q9small})$^*$\\
+ & (C1) & open & open\\
+$3$ & $E(C,H)$, $U$ (order $9$) & excluded & excluded\\
+ & single elation, $(2,2)$, $(3,1)$ & open & open\\
+$2$ & fixed-point-free & excluded (Cor.~\ref{cor:fpf}) & excluded (Cor.~\ref{cor:fpf})\\
+ & biaxial & excluded (CR~\ref{cr:q9small})$^*$ & open\\
+ & homology, Baer & open & open\\
+\bottomrule
+\end{tabular}
+\caption{Collineations of prime order of a putative class in $\PG(3,9)$ with $x\in\{36,37\}$. Entries marked $^*$ rest
+on the computational results (CR) of Section~\ref{sec:comp} (CP-SAT, without certificates); all other entries are
+proved.}\label{tab:q9}
+\end{table}
+
+\section{Computational results}\label{sec:comp}
+The results in this section were obtained with a computer. Each says that certain systems of constraints have no
+solution. The solver we used, CP-SAT (OR-Tools 9.15), reports infeasibility but does not produce a certificate that
+can be checked independently. We therefore state these results separately, as \emph{computational results}; none of
+them is used in Sections~\ref{sec:pot}--\ref{sec:small}, and Table~\ref{tab:q9} marks the entries that depend on them.
+In each case the reduction to finitely many subproblems is proved by hand in the earlier sections; only the
+infeasibility of the subproblems is computational.
+
+\paragraph{Models.} For a group $\Gamma\le\PGL(4,q)$ and a parameter $x$, a $\Gamma$-invariant class corresponds to a
+$0/1$ vector on the $\Gamma$-orbits of lines that satisfies, for every incident point-plane pair $(P,\pi)$, Penttila's
+condition $s_P+n_\pi-x=(q+1)\,p(P,\pi)$. Our models add, as redundant constraints, the potentials and identities of
+Proposition~\ref{prop:pot} ($\hat n$, $k$, $t$, the line sums and the pencil identity) and, where stated, the second
+moments of Proposition~\ref{prop:pot}(c),(d) and the inequalities of Proposition~\ref{prop:flagineq}. Large cases are
+split into subproblems by fixing $\chi$ on chosen $\Gamma$-orbits of lines, up to the normaliser of $\Gamma$; some
+subproblems are discarded before the solver is called, by exact integer checks derived from
+Proposition~\ref{prop:pot}, which are described below.
+
+\paragraph{Certificates.} The supplementary material contains, for every subproblem behind the results below, a
+re-encoding as a $0/1$ linear (pseudo-Boolean) feasibility problem in OPB format: Penttila's condition, with the
+potentials of Proposition~\ref{prop:pot} as $0/1$ indicator variables. A proof-logging pseudo-Boolean solver (such as
+RoundingSat) can refute these instances, and the refutations can be checked by an independent checker (VeriPB). This
+would turn the results below into certified computations. At the time of writing this has not been done, and the
+results rest on CP-SAT alone. %% UPDATE if the certificates are produced.
+
+\subsection{$\PG(3,9)$}\label{sec:q9comp}
+\begin{compres}\label{cr:q9small}
+In $\PG(3,9)$, no class with $x\in\{36,37\}$ admits a collineation of order $13$, no class with $x=37$ admits a
+collineation of order $5$ of type (C2), and no class with $x=36$ admits a biaxial involution.
+\end{compres}
+For order $13$, the four cases left by Theorem~\ref{thm:B} (Section~\ref{sec:small}) are each infeasible in $47$--$69$\,s;
+the two with $x=36$ are affine classes and their duals, so they also follow from [B-aff]. For type (C2) the whole model
+is infeasible in under $1$\,s. For a biaxial involution with $x=36$, Lemma~\ref{lem:trans} and Theorem~\ref{thm:biax}(b)
+leave two configurations of the transversals up to the normaliser, and both are infeasible in $32$\,s.
+
+\begin{compres}\label{cr:q9ord7}
+In $\PG(3,9)$, no class with $x\in\{36,37\}$ admits a collineation of order $7$.
+\end{compres}
+After Theorem~\ref{thm:B}, the affine cases and duality, the cases left are $(s_{P_0},n_{H_0})=(70,56)$ for $x=36$ and
+$(56,21)$ for $x=37$. We split each by the set of $\langle g\rangle$-orbits of lines through $P_0$ and of lines in $H_0$
+that lie in $\cL$; up to the normaliser of $\langle g\rangle$ this gives $9438$ subproblems per case. In a subproblem
+$\chi$ is known on all lines through $P_0$ and in $H_0$, so $s_Q$ ($Q\in H_0$), $n_\pi$ ($\pi\ni P_0$), $\hat n$,
+$k_{P_0}$, $k_Q$, $t_\pi$ and $t_{H_0}$ are determined. For $Q\in H_0$, the line sum and the pencil identity on $P_0Q$ give
+the sum $\sigma_Q$ and the sum of squares $V_Q$ of $k$ over the $8$ points $R\ne P_0,Q$ of $P_0Q$. The flags
+$(R,\langle P_0,m\rangle)$, for $m\ni Q$ a line of $H_0$, confine each such $k_R$ to the integers for which
+$k_R+t_{\langle P_0,m\rangle}=p(R,\langle P_0,m\rangle)$ lies between $\chi(P_0Q)$ and $q+\chi(P_0Q)$ for all $m$; dually for
+the planes through the lines of $H_0$. Requiring $(\sigma_Q,V_Q)$ to be the sum and the sum of squares of $8$ integers in
+that range, and the number of class lines through $Q$ in $\langle P_0,m\rangle$ other than $P_0Q$ and $m$ to lie in
+$[0,8]$, eliminates $8823$ subproblems for $x=36$ and $8345$ for $x=37$ by exact arithmetic. The solver shows all the
+others infeasible, most within $60$\,s; the hardest needed the constraints of Proposition~\ref{prop:flagineq} ($x=36$, up
+to $1543$\,s) or the second moments of Proposition~\ref{prop:pot}(c),(d) ($x=37$, up to $333$\,s, a few only after a
+change of the solver's random seed).
+
+\paragraph{Open cases.} The other entries of Table~\ref{tab:q9} are open. For biaxial involutions with $x=37$,
+Theorem~\ref{thm:biax}(b) leaves four configurations; splitting by $\hat n$ and by the parities of $k$ on the axes gives
+$80$ subproblems, of which $76$ are infeasible. The other four stay undecided: split further by $s$ at one point of an
+axis they give $18$ pieces, of which $12$ are undecided after $400$--$900$\,s each, and two of the four, run whole with
+lex-leader symmetry breaking, are undecided after $7012$\,s and $4006$\,s. Whole-case models for type
+(C1) of order $5$, homology involutions and single elements of order $3$ stay undecided after $900$--$1800$\,s.
+
+\subsection{$\PG(3,13)$ and $\PG(3,17)$}
+\begin{compres}\label{cr:type4}
+No class with $x=52$ in $\PG(3,13)$, and no class with $x=85$ in $\PG(3,17)$, admits a collineation of order $q$.
+\end{compres}
+By Theorems~\ref{thm:main} and~\ref{thm:u4}, such a collineation $g$ has type $(4)$, $\ell\notin\cL$ after
+complementation, the $q$ other lines through $P_0$ in $\pi_0$ lie in $\cL$, and up to duality
+$(s_{P_0},n_{\pi_0})=(130,104)$, respectively $(204,187)$; the case $\ell\in\cL$ does not arise, since $q^2+1-x$ ($118$,
+respectively $205$) is not a multiple of $q$. The $q^2$ lines through $P_0$ outside $\pi_0$ form $q$ orbits of $\langle
+g\rangle$, on which the normaliser of $\langle g\rangle$ acts as $c\mapsto\mu c+\nu$ with $\mu$ a square. Fixing the set of
+class orbits among them determines $\chi$ on every line through $P_0$, hence $p(P_0,\pi)$ and $n_\pi$ for every plane
+$\pi\ni P_0$; where Proposition~\ref{prop:flagineq} is then tight, the pencil lines are homogeneous, and
+Lemma~\ref{lem:homog} with Proposition~\ref{prop:pot}(b) fixes $s$ and $n$ on their other points and planes. For $x=52$
+all $13$ such subproblems are infeasible within $5$\,s each. For $x=85$, $97$ of the $98$ are infeasible within about
+$20$\,s each. The last is split further by the set of class orbits among the $q^2$ lines of $\pi_0$ not through $P_0$
+($19448$ choices). As in Computational result~\ref{cr:q9ord7}, the line sums and pencil identities on the lines through
+$P_0$ (whose planes all contain $P_0$) and on the lines of $\pi_0$ not through $P_0$ (whose points all lie in $\pi_0$) give
+the sum and the sum of squares of the unknown potentials on each such line; requiring them to be realisable eliminates
+all but $136$ choices, and these are infeasible in about $12$\,s each. The same procedure finds the known classes with
+$x=10$ in $\PG(3,5)$.
+
+\begin{compres}\label{cr:torus}
+Let $g=\exp(N)$ be of type $(4)$ in $\PGL(4,13)$ and $T=\{\mathrm{diag}(1,\lambda,\lambda^2,\lambda^3)\}$ as in
+Remark~\ref{rem:q13}. No class with $x\in\{52,65\}$ in $\PG(3,13)$ admits $\langle g,s\rangle$ for an element $s\in T$
+of order $3$, $4$, $6$ or $12$; in particular none admits the stabiliser $\PGL(2,13)$ of a twisted cubic.
+\end{compres}
+Each of these eight models is infeasible within $35$\,s. For $x=65$ with $\langle g\rangle$ alone the question is open:
+the checks used for Computational result~\ref{cr:type4} eliminate far fewer subproblems ($507$ of $1287$ in orientation
+$(169,78)$, none of the $156$ in $(78,169)$), and the subproblems tried stay undecided after $120$--$150$\,s, also with
+Proposition~\ref{prop:pot}(c),(d) added.
+
+\subsection{Checks}
+All identities of Proposition~\ref{prop:pot} and Lemma~\ref{lem:homog}, and the inequality of
+Proposition~\ref{prop:flagineq}, were checked exactly on classes of $\PG(3,3)$ ($x=5$) and $\PG(3,5)$ ($x=10,12,13$) and
+their complements; equality in Proposition~\ref{prop:flagineq} occurs exactly at homogeneous triples. The algebra in the
+proofs of Lemma~\ref{lem:homog}, Theorem~\ref{thm:E} and the full-homology argument was checked symbolically. The
+conditions used in the proofs of Theorems~\ref{thm:u31} and~\ref{thm:u4} were searched exhaustively for every prime
+$q\le53$, with results agreeing with the theorems, and the $0/1$ system (i)--(iii) in the proof of
+Theorem~\ref{thm:homfull} was solved for $q=3,4,5,7$. Independently, CP-SAT models of classes invariant under a given
+element agree with every exclusion above in the cases run for $q\in\{3,5,7,11\}$ that terminated, and find classes with $x=13$, $25$
+and $61$ stabilised by an element of type $(3,1)$ in $\PG(3,5)$, $\PG(3,7)$ and $\PG(3,11)$. In $\PG(3,5)$, the
+elementary abelian group of order $25$ of Siegel transformations of an elliptic quadric with a common singular point
+(all of type $(3,1)$, with a common flag) stabilises a class with $x=13$ and none with $x=10$ or $12$, as
+Corollary~\ref{cor:sylow} allows. The planar checks of Section~\ref{sec:q9comp} and the checks of Computational result~\ref{cr:type4} pass the trivial
+classes and the classes with $x=10$ in $\PG(3,5)$ admitting an element of type $(4)$, and the models with
+Proposition~\ref{prop:pot}(c),(d) added still find these classes. The code and logs are
+available at [Zenodo/GitHub link to be added].
+
+\section{Open problems}
+\begin{enumerate}[label=(\arabic*)]
+\item Does any of the type-$(4)$ values of Theorem~\ref{thm:main}(b) occur for $q\ge13$? A proof for $x=52$ ($q=13$) and
+$x=85$ ($q=17$), where Computational result~\ref{cr:type4} gives a negative answer, would already be of interest;
+$x=65$ ($q=13$) is open even computationally.
+\item For $q=p^h$ with $h\ge2$, an element of order $p$ is not regular on the points of a line, and
+Lemma~\ref{lem:homog} only applies to subgroups of order $q$ (Remark~\ref{rem:u31}). Which single elements of order
+$p$ can stabilise a non-trivial class?
+\item Homologies of prime order $r<q-1$, biaxial involutions and homology involutions do stabilise non-trivial classes
+(for instance the Bruen--Drudge classes). Which parameters do they allow?
+\item For $q=9$: type (C1) of order $5$, homology involutions, biaxial involutions for $x=37$,
+single elations and the other elements of order $3$, and the Baer involution; and proofs, or certified computations,
+for the entries of Table~\ref{tab:q9} marked $^*$.
+\end{enumerate}
+
+\section*{Acknowledgements}
+[Draft statement, to be confirmed by the author.] The computations and a first draft of this paper were produced with
+the assistance of an AI system (Claude, Anthropic); the author has checked the mathematics and is responsible for the
+content.
+
+\begin{thebibliography}{99}\small
+\bibitem[B7a]{B7a} J.~Bald, Cameron--Liebler line classes in $\PG(3,7)$ at $x=18,21,24$, Zenodo, 2026,
+doi:10.5281/zenodo.24810796.
+\bibitem[B7c]{B7c} J.~Bald, Cameron--Liebler line classes of $\PG(n,7)$ and $\PG(n,8)$: exact certificates and a Lean~4
+arithmetic core, Zenodo, 2026, doi:10.5281/zenodo.25093408.
+\bibitem[B9]{B9} J.~Bald, Affine two-intersection sets and the $q=9$ Cameron--Liebler classes in $\PG(n,9)$, $n\ge4$,
+Zenodo, 2026, doi:10.5281/zenodo.25171313.
+\bibitem[B-aff]{Baff} J.~Bald, Collineations of affine Cameron--Liebler line classes, preprint, 2026.
+\bibitem[BD99]{BD99} A.~A.~Bruen, K.~Drudge, The construction of Cameron--Liebler line classes in $\PG(3,q)$,
+Finite Fields Appl.\ 5 (1999) 35--45.
+\bibitem[CL82]{CL82} P.~J.~Cameron, R.~A.~Liebler, Tactical decompositions and orbits of projective groups, Linear
+Algebra Appl.\ 46 (1982) 91--102.
+\bibitem[CP19]{CP19} A.~Cossidente, F.~Pavese, Cameron--Liebler line classes of $\PG(3,q)$ admitting $\PGL(2,q)$,
+J.\ Combin.\ Theory Ser.\ A (2019); arXiv:1807.09118.
+\bibitem[DDMR16]{DDMR16} J.~De Beule, J.~Demeyer, K.~Metsch, M.~Rodgers, A new family of tight sets in
+$Q^+(5,q)$, Des.\ Codes Cryptogr.\ 78 (2016) 655--678.
+\bibitem[Dr99]{Dr99} K.~Drudge, On a conjecture of Cameron and Liebler, European J.\ Combin.\ 20 (1999) 263--269.
+\bibitem[FMX15]{FMX15} T.~Feng, K.~Momihara, Q.~Xiang, Cameron--Liebler line classes with parameter
+$x=\frac{q^2-1}{2}$, J.\ Combin.\ Theory Ser.\ A 133 (2015) 307--338.
+\bibitem[FMRXZ21]{FMRXZ21} T.~Feng, K.~Momihara, M.~Rodgers, Q.~Xiang, H.~Zou, Cameron--Liebler line classes with
+parameter $x=\frac{(q+1)^2}{3}$, Adv.\ Math.\ 385 (2021).
+\bibitem[GM14]{GM14} A.~L.~Gavrilyuk, K.~Metsch, A modular equality for Cameron--Liebler line classes, J.\ Combin.\
+Theory Ser.\ A 127 (2014) 224--242.
+\bibitem[Me10]{Me10} K.~Metsch, The non-existence of Cameron--Liebler line classes with parameter $2<x\le q$, Bull.\
+Lond.\ Math.\ Soc.\ 42 (2010) 991--996.
+\bibitem[Me14]{Me14} K.~Metsch, An improved bound on the existence of Cameron--Liebler line classes, J.\ Combin.\
+Theory Ser.\ A 121 (2014) 89--93.
+\bibitem[Pe91]{Pe91} T.~Penttila, Cameron--Liebler line classes in $\PG(3,q)$, Geom.\ Dedicata 37 (1991) 245--252.
+\end{thebibliography}
+\end{document}

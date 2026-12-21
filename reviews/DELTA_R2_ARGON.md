@@ -1,0 +1,4 @@
+**Verdict: accept**
+
+1. **Minor (housekeeping / unused references), Section 1.1 / References.** Three entries in the reference list — [DMSS20], [CP18], and [BM22] — are not cited anywhere in the body of the paper. Either cite them where appropriate (e.g., [CP18] alongside [CP19] in Section 1.1; [DMSS20] and [BM22] in Section 1.1 or Section 11) or remove them from the reference list.
+2. **Minor (housekeeping), Section 10.1.** The text refers to "Layer 12 (review): Section 12 records the independent reviews and the disposition of every finding", whereas Section 12 is actually "Acknowledgements and use of AI". Adjust the wording to refer to the verification/review records rather than Section 12.

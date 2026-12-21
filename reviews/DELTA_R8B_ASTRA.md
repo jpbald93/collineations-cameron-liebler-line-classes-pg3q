@@ -1,0 +1,9 @@
+**Verdict: minor revision**  
+One sentence in §8.1 still attributes an orbit count to the hand argument; no previously resolved finding has regressed.
+
+1. **D2 (F2: addressed).** The [B-aff] entry now names both orders 7 and 13, consistent with §7.2, Table 1 and Computational result 8.2.
+2. **D3 (F3: partly addressed).** Section 7.2 and the \(x=36\) discussion in §8.1 now distinguish the hand restriction from the normaliser enumeration, but the “Open cases” paragraph still says “Theorem 5.2(b) leaves four configurations” for \(x=37\). The theorem restricts the set sizes; the search package enumerates the four configurations up to the normaliser.
+3. **D5 (F5: addressed).** Table 3 and the statement sheet now label the conclusions of Theorems 1.3(b) and 6.3 as prose and distinguish them from the separate Lean fact `d3_not_dvd_q1`. In §1.2, “recorded for Section 6” would be more accurate than “used in Section 6”: the proof of Theorem 6.3 obtains its divisibilities from line orbits without invoking that fact.
+4. **D14 (F14: addressed).** Section 8.3 limits the independent identity re-check to five stored classes and two complements, matching §10.2 and the verification record.
+5. **N1 (minor) - §2.** Addressed: the comparison with [GMP18] now follows the proof and is outside the Lean-labelled proposition.
+6. **N2 (minor) - Table 3 and statement sheet.** Unescaped `|` characters in divisibility expressions split the edited Table 3 row for Theorem 6.2 and the statement-sheet rows for Theorems 1.3(b) and 6.3, truncating their text in rendered Markdown. Use `∣` for divisibility inside the cells.

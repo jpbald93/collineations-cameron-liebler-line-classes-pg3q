@@ -1,0 +1,15 @@
+q=3: (3,1) [5] = closed form;  (4) [] = closed form
+q=5: (3,1) [13] = closed form;  (4) [10, 16] = closed form
+q=7: (3,1) [25] = closed form;  (4) [] = closed form
+q=11: (3,1) [61] = closed form;  (4) [] = closed form
+q=13: (3,1) [85] = closed form;  (4) [52, 65, 105, 118] = closed form
+q=17: (3,1) [145] = closed form;  (4) [85, 205] = closed form
+q=19: (3,1) [181] = closed form;  (4) [] = closed form
+q=23: (3,1) [265] = closed form;  (4) [] = closed form
+q=29: (3,1) [421] = closed form;  (4) [261, 581] = closed form
+q=31: (3,1) [481] = closed form;  (4) [] = closed form
+q=37: (3,1) [685] = closed form;  (4) [] = closed form
+q=41: (3,1) [841] = closed form;  (4) [533, 1149] = closed form
+q=43: (3,1) [925] = closed form;  (4) [] = closed form
+q=47: (3,1) [1105] = closed form;  (4) [] = closed form
+q=53: (3,1) [1405] = closed form;  (4) [] = closed form

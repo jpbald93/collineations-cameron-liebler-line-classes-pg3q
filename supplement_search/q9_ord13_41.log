@@ -1,0 +1,6 @@
+ord41 d=4 x=36 cube=None: INFEASIBLE (182 line orbits, 0.3s)
+ord41 d=4 x=37 cube=None: INFEASIBLE (182 line orbits, 0.1s)
+ord13 d=3 x=36 cube=26,0: INFEASIBLE (574 line orbits, 68.3s)
+ord13 d=3 x=36 cube=0,26: INFEASIBLE (574 line orbits, 46.9s)
+ord13 d=3 x=37 cube=91,26: INFEASIBLE (574 line orbits, 47.1s)
+ord13 d=3 x=37 cube=26,91: INFEASIBLE (574 line orbits, 68.8s)

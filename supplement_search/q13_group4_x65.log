@@ -1,0 +1,5 @@
+q=13 x=65 torus order 12: INFEASIBLE (225 line orbits, 0.6s)
+q=13 x=65 torus order 6: INFEASIBLE (444 line orbits, 0.6s)
+q=13 x=65 torus order 4: INFEASIBLE (651 line orbits, 6.5s)
+q=13 x=65 torus order 3: INFEASIBLE (818 line orbits, 0.9s)
+q=13 x=65 torus order 2: UNKNOWN (1296 line orbits, 600.7s)

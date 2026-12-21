@@ -1,0 +1,4 @@
+x=37: 4 cubes
+   sub nh=1 e=1 s=16: INFEASIBLE 8.5s
+   sub nh=1 e=1 s=36: UNKNOWN 601.0s
+   sub nh=1 e=1 s=56: UNKNOWN 600.8s

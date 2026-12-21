@@ -1,0 +1,2 @@
+attempt 1: HTTP 200 finish=STOP chars=1362 in 13s usage={'promptTokenCount': 35894, 'candidatesTokenCount': 455, 'totalTokenCount': 36349}
+ok: gemini-4-argon -> DELTA_R9_ARGON.md 1362 chars 13 s

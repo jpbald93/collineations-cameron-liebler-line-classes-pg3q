@@ -1,0 +1,8 @@
+class_q3_x5.json: 2080 (P,l,pi) checked, 0 failures, 40 equalities (all homogeneous: True)
+class_q3_x5.json (complement): 2080 (P,l,pi) checked, 0 failures, 40 equalities (all homogeneous: True)
+class_q5_x10.json: 29016 (P,l,pi) checked, 0 failures, 96 equalities (all homogeneous: True)
+class_q5_x10.json (complement): 29016 (P,l,pi) checked, 0 failures, 96 equalities (all homogeneous: True)
+class_q5_x12.json: 29016 (P,l,pi) checked, 0 failures, 0 equalities (all homogeneous: True)
+class_q5_x12.json (complement): 29016 (P,l,pi) checked, 0 failures, 0 equalities (all homogeneous: True)
+class_q5_x13.json: 29016 (P,l,pi) checked, 0 failures, 156 equalities (all homogeneous: True)
+class_q5_x13.json (complement): 29016 (P,l,pi) checked, 0 failures, 156 equalities (all homogeneous: True)

@@ -1,0 +1,2 @@
+attempt 1: HTTP 200 finish=STOP chars=701 in 7s
+ok: gemini-4-argon -> DELTA_R2_ARGON.md 701 chars 7 s

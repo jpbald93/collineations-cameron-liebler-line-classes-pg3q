@@ -1,0 +1,4 @@
+q13_x52 type4_q13_x52_cube000 UNSAT 2 vars 10504 cons 76019
+q13_torus type4_q13_x52_torus3 TIMEOUT90 90 vars 4000 cons 29384
+q17_x85_1s type4_q17_x85_cube000 TIMEOUT90 90 vars 21888 cons 207315
+q17_x85_2s_solver type4_q17_x85_cube12_TB00054 UNSAT 3 vars 21888 cons 207332

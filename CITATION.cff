@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Collineations of Cameron–Liebler line classes of PG(3, q), with a Lean 4 arithmetic core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-21
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/collineations-cameron-liebler-line-classes-pg3q"
+license: CC-BY-4.0
+type: software
+abstract: >-
+  A Cameron–Liebler line class L of PG(3, q) with parameter x is studied
+  through integer potentials on the points and planes of the pencil
+  identity p(P, π) = k_P + t_π, a quadratic pencil identity and the
+  second-moment inequality (s_P − x)² + (n_π − x)² ≤ q² x. A class
+  admitting a collineation of prime order q has unipotent type (3, 1) or
+  (4) and parameter (q² + 1)/2 unless q ≡ 1 (mod 4); the full elation and
+  homology groups stabilise only trivial classes; for semisimple
+  collineations of prime order r with d = ord_r(q) ∈ {2, 3, 4} the paper
+  proves congruences and restrictions, and the hand restrictions on
+  PG(3, 7) and PG(3, 9) are reproduced. Computer searches in PG(3, 9),
+  PG(3, 13) and PG(3, 17) are solver results, with the biaxial case in
+  PG(3, 9), x = 36 certified; the potential identities, the second-moment
+  inequality, the transversal count and the arithmetic core of the
+  semisimple congruences are formalised in Lean 4. The deposit carries
+  the paper in house format, the Lean project, the fresh checkers, the
+  certificate runner and records, the prior-art gate, the layer 13 blind
+  re-formalisation, and the overlapping vendor reviews with their triage.

@@ -1,0 +1,5 @@
+x=37: 4 cubes
+cube 0 (chi=10, A=[0, 1, 2, 3], B=[0, 1, 2]): UNKNOWN 905.1s (3782 orbits)
+cube 1 (chi=10, A=[0, 1, 2, 4], B=[0, 1, 2]): UNKNOWN 902.5s (3782 orbits)
+cube 2 (chi=10, A=[0, 1, 2], B=[0, 1, 2, 3]): UNKNOWN 903.3s (3782 orbits)
+cube 3 (chi=10, A=[0, 1, 2], B=[0, 1, 2, 4]): UNKNOWN 902.8s (3782 orbits)

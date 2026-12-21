@@ -1,0 +1,876 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{longtable}
+\usepackage{seqsplit}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{newunicodechar}
+% subscript and superscript letters that appear in Lean notation inside \\texttt
+\newunicodechar{ₐ}{\ensuremath{_{a}}}\newunicodechar{ₑ}{\ensuremath{_{e}}}
+\newunicodechar{ₕ}{\ensuremath{_{h}}}\newunicodechar{ᵢ}{\ensuremath{_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{_{j}}}\newunicodechar{ₖ}{\ensuremath{_{k}}}
+\newunicodechar{ₗ}{\ensuremath{_{l}}}\newunicodechar{ₘ}{\ensuremath{_{m}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}\newunicodechar{ₒ}{\ensuremath{_{o}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}\newunicodechar{ᵣ}{\ensuremath{_{r}}}
+\newunicodechar{ₛ}{\ensuremath{_{s}}}\newunicodechar{ₜ}{\ensuremath{_{t}}}
+\newunicodechar{ₓ}{\ensuremath{_{x}}}\newunicodechar{ᵏ}{\ensuremath{^{k}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}\newunicodechar{∏}{\ensuremath{\prod}}
+\newunicodechar{∑}{\ensuremath{\sum}}\newunicodechar{∅}{\ensuremath{\varnothing}}
+\newunicodechar{∀}{\ensuremath{\forall}}\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↦}{\ensuremath{\mapsto}}\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{∘}{\ensuremath{\circ}}\newunicodechar{≃}{\ensuremath{\simeq}}
+\newunicodechar{≅}{\ensuremath{\cong}}\newunicodechar{⊆}{\ensuremath{\subseteq}}
+
+\providecommand{\textquotesingle}{'}
+\providecommand{\textquotedbl}{"}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% A declaration of the development; the anchors resolve against the pinned tree.
+\urlstyle{tt}
+\newcommand{\src}[2]{\texttt{#1}:#2}
+
+\title{Collineations of Cameron–Liebler line classes of PG(3, q), with a Lean 4 arithmetic core}
+\author{Josh Bald\\[2pt]
+Independent researcher, Ontario, Canada\\
+\texttt{jpbald93@gmail.com}\\
+ORCID: 0009-0002-1317-6489
+\thanks{\textcopyright\ 2026 Josh Bald. This paper is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}; the code of the supplementary archive is released under the Apache License 2.0, \url{https://www.apache.org/licenses/LICENSE-2.0}.}}
+\date{21 December 2026}
+\emergencystretch=3em
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We study which collineations of PG(3, q) can stabilise a Cameron--Liebler line class. The tools are a pair of integer potentials on the points and planes, a pencil identity for the second moments, and its consequence for lines on which a collineation acts regularly away from one point and one plane. For q $\ge$ 5 prime a non-trivial class admitting a collineation of order q has parameter x = (q$^{2}$ + 1)/2, unless q $\equiv$ 1 (mod 4) and x is one of a few explicit values coming from regular unipotent elements; for q $\equiv$ 3 (mod 4) only (q$^{2}$ + 1)/2 is possible. For q odd the full group of elations, and for q $\ge$ 5 the full group of homologies, with a given centre and axis stabilise only trivial classes. For semisimple collineations of prime order r we obtain r \textbar{} x when ord\_r(q) = 4 and congruences when ord\_r(q) $\in$ \{2, 3\}; fixed-point-free involutions stabilise only trivial classes. As applications we reproduce by hand the order-5, 7 and 19 restrictions on collineations of non-trivial classes in PG(3, 7) obtained earlier with a computer (for order 19 using the known non-existence of a class with x = 16 in PG(3, 7)), and restrict the collineations of a putative class with parameter 36 or 37 in PG(3, 9): it has no collineation of order 41. Separately, and clearly marked as such, we report computer searches for the remaining orders. The potential identities, the potential form of the pencil identity, the second-moment inequality, the transversal count and the arithmetic core of the semisimple congruences are formalised in Lean 4; the computer searches are labelled solver results or certified computations exactly as Section 10 records.
+\end{abstract}
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+\hypertarget{the-theorems}{%
+\subsection{The theorems}\label{the-theorems}}
+
+A Cameron--Liebler line class with parameter x in PG(3, q) is a set L of lines meeting every line spread in exactly x lines {[}CL82{]}; then \textbar L\textbar{} = x(q$^{2}$ + q + 1), and the characteristic vector of L lies in the row space of the point--line incidence matrix {[}Pe91{]}. Such classes were introduced in the study of collineation groups with equally many orbits on points and on lines, and Penttila {[}Pe91{]} gave several equivalent characterisations. The complement of a class with parameter x is a class with parameter q$^{2}$ + 1 $-$ x, and duality maps classes to classes with the same parameter. The \emph{trivial} classes are the empty set, the set star(P) of lines through a point, the set line($\pi$) of lines in a plane, star(P) $\cup$ line($\pi$) for P $\notin$ $\pi$, and their complements; their parameters are 0, 1, 2 and q$^{2}$ + 1, q$^{2}$, q$^{2}$ $-$ 1, and every class with x $\le$ 2 is trivial. We call x \emph{trivial} if x $\in$ \{0, 1, 2, q$^{2}$ $-$ 1, q$^{2}$, q$^{2}$ + 1\}.
+
+Non-trivial classes exist: Bruen and Drudge {[}BD99{]} constructed classes with x = (q$^{2}$ + 1)/2 for odd q, and further families have parameters (q$^{2}$ + 1)/2 {[}CP18, CP19{]}, (q$^{2}$ $-$ 1)/2 for q $\equiv$ 5, 9 (mod 12) {[}FMX15, DDMR16{]} and (q + 1)$^{2}$/3 for q $\equiv$ 2 (mod 3) {[}FMRXZ21{]}. On the other side, there are no non-trivial classes with x $\le$ q {[}Me10{]}, a bound later raised to roughly q\^{}\{4/3\} {[}Me14{]}, and the modular equality of Gavrilyuk and Metsch {[}GM14{]}, generalised to higher dimension by De Beule and Mannaert {[}BM22{]}, excludes many further parameters.
+
+Most known examples were constructed, or found by computer, as unions of orbits of a prescribed collineation group. It is therefore natural to ask which collineations can stabilise a non-trivial class at all. Write p for the characteristic. Every collineation of PG(3, q) of order p that lies in PGL(4, q) is unipotent, with Jordan type (2, 1, 1) (an elation), (2, 2), (3, 1) (if p $\ge$ 3) or (4) (if p $\ge$ 5; a regular unipotent element). Our first result settles collineations of order q for q prime.
+
+\textbf{Theorem 1.1.} Let q $\ge$ 5 be prime and let L be a non-trivial Cameron--Liebler line class of PG(3, q) with parameter x, stabilised by a collineation g of order q. Then g is unipotent of type (3, 1) or (4), and
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  if g has type (3, 1), then x = (q$^{2}$ + 1)/2;
+\item
+  if g has type (4), then q $\equiv$ 1 (mod 4), and x or q$^{2}$ + 1 $-$ x equals q(q + 1 $-$ w) for an integer 2 $\le$ w $\le$ q such that q(3q + 2) $-$ (q + w)$^{2}$ is a square not exceeding w$^{2}$.
+\end{enumerate}
+
+In particular, if q $\equiv$ 3 (mod 4), then x = (q$^{2}$ + 1)/2.
+
+The value (q$^{2}$ + 1)/2 is attained: the Bruen--Drudge classes admit P$\Omega$$-$(4, q), whose unipotent elements have type (3, 1). The values in (b) are, for q $\le$ 41: 10, 16 (q = 5), 52, 65, 105, 118 (q = 13), 85, 205 (q = 17), 261, 581 (q = 29), 533, 1149 (q = 41), and none for q = 37. In PG(3, 5) classes with x = 10 and 16 admitting an element of type (4) exist (the x = 10 class is in the classification of Gavrilyuk and Matkin {[}GM18{]}); computer searches (Section 8) indicate that no class with x = 52 for q = 13 or x = 85 for q = 17 admits a collineation of order q, and we do not know whether x = 65 for q = 13, or any of the values for q $\ge$ 29, occurs. We also show that a Sylow p-subgroup of the stabiliser of a non-trivial class has order 1, q or q$^{2}$, and order q$^{2}$ only when x = (q$^{2}$ + 1)/2 (Corollary 4.6); the Bruen--Drudge classes attain q$^{2}$.
+
+Our second result concerns the classical groups of perspectivities. For a point C and a plane H, let E(C, H) (if C $\in$ H) be the group of elations and H(C, H) (if C $\notin$ H) the group of homologies with centre C and axis H; they have orders q and q $-$ 1.
+
+\textbf{Theorem 1.2.} (a) If q is odd and E(C, H) stabilises L, then x is trivial. In particular, for q an odd prime every elation stabilises only trivial classes.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If q $\ge$ 5 and H(C, H) stabilises L, then x is trivial.
+\end{enumerate}
+
+For semisimple collineations of prime order we prove the following (Section 6).
+
+\textbf{Theorem 1.3.} Let g $\in$ PGL(4, q) have prime order r $\nmid$ q(q $-$ 1), let d = ord\_r(q) $\in$ \{2, 3, 4\}, and let g stabilise L.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If d = 4, then r \textbar{} x.
+\item
+  If d = 3, then g fixes exactly one point P$_0$ and one plane H$_0$, and r divides the numbers of class lines through P$_0$ and in H$_0$.
+\item
+  If d = 2 and g fixes every line of a line spread, then x $\in$ \{0, q$^{2}$ + 1\}; if d = 2 and g fixes a line pointwise, then x $\equiv$ $\chi$($\ell$$_1$) + $\chi$($\ell$$_2$) (mod r) for its two fixed lines $\ell$$_1$, $\ell$$_2$.
+\end{enumerate}
+
+Moreover, for odd q every fixed-point-free involution of PGL(4, q) stabilises only classes with x $\in$ \{0, q$^{2}$ + 1\}, and a biaxial homology of odd prime order stabilising L, with axes $\ell$$_1$, $\ell$$_2$, forces x $\equiv$ $\chi$($\ell$$_1$) + $\chi$($\ell$$_2$) (mod q + 1).
+
+Here $\chi$ is the characteristic function of L. Section 7 applies these results to PG(3, 7), where they reproduce by hand part of the list of restrictions obtained with a computer in {[}B7a{]} (the order-5, 7 and 19 exclusions and part of the order-2 and order-3 ones), and to PG(3, 9), where the existence of classes with x $\in$ \{36, 37\} is open {[}B9{]}. The proofs rest on a potential formulation of a class (Section 2): integers k\_P on points and t\_$\pi$ on planes with p(P, $\pi$) = k\_P + t\_$\pi$ for every flag, where p(P, $\pi$) is the number of class lines through P in $\pi$. Besides linear relations, these satisfy a quadratic identity on every pencil of planes (Proposition 2.2(e)). When a collineation is regular on the points of a line other than P and on the planes through it other than $\pi$, the identity becomes the Diophantine equation
+
+\begin{Verbatim}
+(s_P − x)² + (n_π − x)² = q² x
+\end{Verbatim}
+
+or its complementary form (Lemma 3.2), where s\_P and n\_$\pi$ count the class lines through P and in $\pi$. Without regularity it becomes an inequality (Proposition 3.3).
+
+\hypertarget{what-is-formalised-and-what-is-checked}{%
+\subsection{What is formalised and what is checked}\label{what-is-formalised-and-what-is-checked}}
+
+A Lean 4 module, in a separate Lean project at a pinned toolchain, formalises the following arithmetic: the identities of Sections 2 and 3, the transversal count of Section 5, and two number-theoretic congruences recorded for Section 6 (if r is prime, r \textbar{} q$^{2}$ + 1 and r \textbar{} x(q$^{2}$ + q + 1), then r \textbar{} x; if r is prime and r \textbar{} q$^{2}$ + q + 1, then r $\nmid$ q + 1; the first is used in Theorem 6.2, the second is an auxiliary fact). In an abstract finite incidence model of PG(3, q) --- points, lines, planes with the standard incidence and counting axioms as fields --- it proves: Lemma 2.1 (the weights, the flag formula and the line sums); Proposition 2.2(a)--(e) (the integer potentials, the line and plane sums, both second moments and the pencil identity in both forms); Lemma 3.2 (the homogeneous-line equations); both inequalities of Proposition 3.3; Lemma 5.1 (the transversal count); and the two arithmetic facts stated above. The chosen representative n̂ in the Lean model is n evaluated at an arbitrary chosen plane; changing n̂ by j(q + 1) shifts k\_P by j and t\_$\pi$ by $-$j. The Lean statements are conditional on the two structures; both are inhabited (the concrete PG(3, 2) model \texttt{pg2}, its empty class \texttt{pg2Empty} and the star class \texttt{pg2Star} of a point, of \texttt{Model.\allowbreak lean}, Section 10.1), and no construction of the abstract model from a spread-defined class is formalised. No statement quantifying over collineations is formalised, and the equality case of Proposition 3.3 is not formalised. Every numbered result carries one of six labels in Table 3: \emph{Lean} (kernel-checked), \emph{certified computation} (a pseudo-Boolean refutation checked by an independent verifier), \emph{solver result} (a computer search without an independent certificate), \emph{checked computation} (a non-solver re-check run here with its record), \emph{prose}, or \emph{open}.
+
+The computer results of Section 8 were obtained with CP-SAT; the supplementary certificate kit re-encodes the subproblems behind them as pseudo-Boolean feasibility problems in OPB format, to be refuted by RoundingSat and checked by VeriPB. Section 10 records, family by family, which instances are verified UNSAT by a checked proof, which stay solver-only, and which were not run. In addition the identities of Lemma 2.1, Proposition 2.2, Lemma 3.2 and Proposition 3.3 were re-checked by an independent program written from the definitions on the five stored classes of PG(3, 3) and PG(3, 5); all checks pass, and equality in Proposition 3.3 occurs exactly at homogeneous lines.
+
+\hypertarget{what-is-not-claimed}{%
+\subsection{What is not claimed}\label{what-is-not-claimed}}
+
+We claim no classification of classes and no existence of a class at q = 9, x $\in$ \{36, 37\}. The solver results of Section 8 are labelled as such wherever they are used: they rest on CP-SAT, without an independent certificate where Section 10 says so, and the reduction to finitely many subproblems combines the arguments of Sections 2--7 with the orbit enumerations recorded in the shipped search package (Section 8); only the infeasibility of each resulting subproblem is what the certificates check. The Lean module covers the arithmetic of the incidence model, not the geometry of collineations. Prior art is recorded in Section 11, with its coverage limits. The PG(3, 7) hand restrictions of Section 7.1 reproduce statements already proved with a computer in {[}B7a{]}; the congruence of Remark 2.3 is a weak form of the modular equality of Gavrilyuk and Metsch {[}GM14{]}; the square-sum identity behind Proposition 2.2(e), in its pattern form, is {[}GMP18, Proposition 2.2(d){]}; the affine specialisations of the pencil identity and of the homology arguments are those of {[}B-aff{]}; no priority is claimed over any of them.
+
+\hypertarget{potentials-and-the-pencil-identity}{%
+\section{Potentials and the pencil identity}\label{potentials-and-the-pencil-identity}}
+
+Throughout, L is a Cameron--Liebler line class of PG(3, q) with parameter x, $\chi$($\ell$) = {[}$\ell$ $\in$ L{]}, s\_P = \textbar L $\cap$ star(P)\textbar, n\_$\pi$ = \textbar L $\cap$ line($\pi$)\textbar, and p(P, $\pi$) is the number of class lines through P in $\pi$ for a flag (P, $\pi$). We write N$_0$ = q$^{2}$ + q + 1. The characteristic vector $\chi$ lies in the row space of the point--line incidence matrix {[}Pe91{]}, so there are rational weights w\_P with $\chi$($\ell$) = $\Sigma$\_\{P $\in$ $\ell$\} w\_P for every line $\ell$.
+
+\textbf{Lemma 2.1} (\emph{Lean}). w\_P = (s\_P $-$ x)/(q(q + 1)), $\Sigma$\_P w\_P = x, and $\Sigma$\_\{P $\in$ $\pi$\} w\_P = n\_$\pi$/(q + 1) for every plane $\pi$. For a flag (P, $\pi$), p(P, $\pi$) = (s\_P + n\_$\pi$ $-$ x)/(q + 1), and for a line $\ell$, $\Sigma$\_\{P $\in$ $\ell$\} s\_P = (q + 1)(x + q$\chi$($\ell$)) = $\Sigma$\_\{$\pi$ $\supset$ $\ell$\} n\_$\pi$.
+
+\emph{Proof.} Summing $\chi$ over the lines through P gives s\_P = (q$^{2}$ + q)w\_P + W with W = $\Sigma$\_Q w\_Q, and summing over all lines gives \textbar L\textbar{} = N$_0$W, so W = x. Summing over the lines of $\pi$ gives n\_$\pi$ = (q + 1) $\Sigma$\_\{P $\in$ $\pi$\} w\_P, and over the lines of $\pi$ through P it gives p(P, $\pi$) = q w\_P + $\Sigma$\_\{Q $\in$ $\pi$\} w\_Q. The last two equalities follow from the line equation and from $\Sigma$\_\{$\pi$ $\supset$ $\ell$\} $\Sigma$\_\{Q $\in$ $\pi$\} w\_Q = W + q $\Sigma$\_\{Q $\in$ $\ell$\} w\_Q. \emph{q.e.d.}
+
+The flag formula is Penttila's {[}Pe91{]}. Since p(P, $\pi$) is an integer, s\_P + n\_$\pi$ $\equiv$ x (mod q + 1) for every flag, and hence for every point P and plane $\pi$ (two points lie in a common plane, and two planes meet). Fix an integer n̂ $\equiv$ n\_$\pi$ (mod q + 1) and put
+
+\begin{Verbatim}
+k_P = (s_P − x + n̂)/(q + 1),   t_π = (n_π − n̂)/(q + 1),   a = x − n̂,   b = n̂.
+\end{Verbatim}
+
+These are integers; changing n̂ by q + 1 shifts k by 1 and t by $-$1.
+
+\textbf{Proposition 2.2} (\emph{Lean}). (a) p(P, $\pi$) = k\_P + t\_$\pi$ for every flag (P, $\pi$).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\item
+  $\Sigma$\_\{P $\in$ $\ell$\} k\_P = b + q$\chi$($\ell$) and $\Sigma$\_\{$\pi$ $\supset$ $\ell$\} t\_$\pi$ = a + q$\chi$($\ell$) for every line $\ell$.
+\item
+  $\Sigma$\_\{P $\in$ $\pi$\} k\_P = (q + 1)b + q t\_$\pi$ and $\Sigma$\_\{$\pi$ : P $\in$ $\pi$\} t\_$\pi$ = (q + 1)a + q k\_P.
+\item
+  $\Sigma$\_\{P $\in$ $\pi$\} (k\_P + t\_$\pi$)$^{2}$ = n\_$\pi$(n\_$\pi$ + q) for every plane $\pi$, and dually $\Sigma$\_\{$\pi$ : P $\in$ $\pi$\} (k\_P + t\_$\pi$)$^{2}$ = s\_P(s\_P + q) for every point P.
+\item
+  \emph{(Pencil identity.)} For every line $\ell$,
+\end{enumerate}
+
+\begin{Verbatim}
+(q + 1)(Σ_{π ⊃ l} t_π² + Σ_{P ∈ l} k_P²) = a(a + q) + b(b + q) + q(q + 1)² χ(l).
+\end{Verbatim}
+
+Equivalently, $\Sigma$\_\{$\pi$ $\supset$ $\ell$\} n\_$\pi$$^{2}$ + $\Sigma$\_\{P $\in$ $\ell$\} (s\_P $-$ x)$^{2}$ = (q + 1)$^{3}$(x + q$\chi$($\ell$)) $-$ (q + 1)x(N$_0$ $-$ x).
+
+\emph{Proof.} (a)--(c) are Lemma 2.1 rewritten. (d) counts ordered pairs of class lines of $\pi$ by their common point, using (a); the second statement is dual. For (e), $\chi$ = $\chi$$^{2}$ gives, for every plane,
+
+\begin{Verbatim}
+n_π = Σ_{m ⊂ π} (Σ_{P ∈ m} w_P)² = q Σ_{P ∈ π} w_P² + n_π²/(q + 1)²,
+\end{Verbatim}
+
+by Lemma 2.1. Summing over the q + 1 planes through $\ell$, each point off $\ell$ is counted once and each point of $\ell$ is counted q + 1 times. Inserting w\_P = (s\_P $-$ x)/(q(q + 1)), $\Sigma$\_P w\_P$^{2}$ = (\textbar L\textbar{} $-$ x$^{2}$)/(q$^{2}$ + q) (from the same computation over all lines) and $\Sigma$\_\{$\pi$ $\supset$ $\ell$\} n\_$\pi$ = (q + 1)(x + q$\chi$($\ell$)) gives the second form; substituting n\_$\pi$ = b + (q + 1)t\_$\pi$, s\_P = a + (q + 1)k\_P and using (b) gives the first. \emph{q.e.d.}
+
+In the pattern variables of {[}GMP18{]} --- t\_\{ij\} = p(P\_i, $\pi$\_j) $-$ $\chi$($\ell$) for the points P\_i of $\ell$ and the planes $\pi$\_j $\supset$ $\ell$ --- the second form of (e) reads $\Sigma$\_\{i,j\} t\_\{ij\}$^{2}$ = x(x + q) for $\ell$ $\notin$ L and q$^{3}$ + q$^{2}$ + (x $-$ 1)$^{2}$ + q(x $-$ 1) for $\ell$ $\in$ L, which is {[}GMP18, Proposition 2.2(d){]}; by (b) the two forms are equivalent.
+
+\textbf{Remark 2.3} (\emph{prose}). Reducing (e) modulo q + 1 gives x(x $-$ 1) + 2n̂(n̂ $-$ x) $\equiv$ 0 (mod q + 1), a weak form of the modular equality x(x $-$ 1)/2 + n\_$\pi$(n\_$\pi$ $-$ x) $\equiv$ 0 (mod q + 1) of {[}GM14{]}. For an affine class (n\_H = 0 for some plane H; cf.~{[}DMSS20{]}), (e) on a line of H with n̂ = 0 is the identity (q + 1) $\Sigma$\_$\sigma$ j\_$\sigma$$^{2}$ = x(x + q) over the parallel classes of planes through that line used in {[}B-aff{]}.
+
+\hypertarget{homogeneous-lines}{%
+\section{Homogeneous lines}\label{homogeneous-lines}}
+
+\textbf{Definition 3.1.} Let P $\in$ $\ell$ $\subset$ $\pi$. The line $\ell$ is \emph{homogeneous for (P, $\pi$)} if k is constant on the q points of $\ell$ other than P and t is constant on the q planes through $\ell$ other than $\pi$. This holds if some collineation stabilising L fixes P and $\pi$ and is transitive on both sets.
+
+\textbf{Lemma 3.2} (\emph{Lean: the two equations; the sum-of-two-squares consequence is prose}). If $\ell$ is homogeneous for (P, $\pi$), then
+
+\begin{Verbatim}
+(s_P − x)² + (n_π − x)² = q² x   if l ∉ L,
+(s_P − x − q)² + (n_π − x − q)² = q²(q² + 1 − x)   if l ∈ L.
+\end{Verbatim}
+
+In particular x, respectively q$^{2}$ + 1 $-$ x, is a sum of two squares.
+
+\emph{Proof.} By Proposition 2.2(b), k takes the value $\kappa$ = (b + q$\chi$($\ell$) $-$ k\_P)/q on $\ell$ ~\{P\} and t the value $\tau$ = (a + q$\chi$($\ell$) $-$ t\_$\pi$)/q on the planes through $\ell$ other than $\pi$. Substituting these and k\_P = (s\_P $-$ x + n̂)/(q + 1), t\_$\pi$ = (n\_$\pi$ $-$ n̂)/(q + 1) into the pencil identity, the difference of its two sides is 1/q times the difference of the two sides of the stated equation, and n̂ cancels (a direct expansion). The second equation is the first for the complementary class, which has parameter q$^{2}$ + 1 $-$ x and counts N$_0$ $-$ s\_P, N$_0$ $-$ n\_$\pi$. Finally q$^{2}$x is a sum of two squares if and only if x is, by the criterion that a positive integer is a sum of two squares exactly when every prime $\equiv$ 3 (mod 4) occurs to an even power. \emph{q.e.d.}
+
+Using $\Sigma$ k$^{2}$ $\ge$ ($\Sigma$ k)$^{2}$/q over the q points of $\ell$ other than P (and the same for t) in place of homogeneity gives an inequality valid for every flag.
+
+\textbf{Proposition 3.3} (\emph{Lean: the inequalities; the equality case is prose}). For every flag (P, $\pi$): if p(P, $\pi$) $\le$ q, then (s\_P $-$ x)$^{2}$ + (n\_$\pi$ $-$ x)$^{2}$ $\le$ q$^{2}$ x; if p(P, $\pi$) $\ge$ 1, then (s\_P $-$ x $-$ q)$^{2}$ + (n\_$\pi$ $-$ x $-$ q)$^{2}$ $\le$ q$^{2}$(q$^{2}$ + 1 $-$ x). Equality holds if and only if some line through P in $\pi$ outside (respectively inside) L is homogeneous for (P, $\pi$).
+
+\emph{Proof.} Let $\ell$ be a line through P in $\pi$ with $\chi$($\ell$) = 0. By Proposition 2.2(b) the q values of k on $\ell$ ~\{P\} have sum b $-$ k\_P, so their squares have sum at least (b $-$ k\_P)$^{2}$/q, with equality if and only if they are equal; likewise for t on the planes through $\ell$ other than $\pi$. Inserting these lower bounds in the pencil identity on $\ell$ and simplifying as in Lemma 3.2 gives the first inequality. The second is the first for the complementary class. \emph{q.e.d.}
+
+\textbf{Remark 3.4} (\emph{solver result}). Proposition 3.3 is also useful computationally. Added as constraints (one pair per flag, reified on p(P, $\pi$) $\le$ q and p(P, $\pi$) $\ge$ 1) to an exact model of classes invariant under a given collineation, it decides cases that are otherwise out of reach: for an element of type (3, 1) in PG(3, 7) and x = 24, CP-SAT proves infeasibility in 6 s with these constraints and does not finish in 300 s without them.
+
+When the whole pencil at a flag is fixed, the arithmetic of Lemma 3.2 is decisive.
+
+\textbf{Lemma 3.5} (\emph{prose}). Let q be an odd prime, let g $\in$ PGL(4, q) of order q stabilise L, and let (P, $\pi$) be a flag such that
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  g fixes every line through P in $\pi$, and every other line through P or in $\pi$ lies in a $\langle$g$\rangle$-orbit of length q;
+\item
+  at least h of the lines through P in $\pi$ are homogeneous for (P, $\pi$) via g (that is, g fixes no other point of them and no other plane through them), where h = q, or h = q $-$ 1 and q $\ge$ 5.
+\end{enumerate}
+
+Then either x is trivial, or x = (q$^{2}$ + 1)/2, p(P, $\pi$) = (q + 1)/2, \{s\_P, n\_$\pi$\} = \{(q + 1)/2, q$^{2}$ + (q + 1)/2\}, and some, but not all, of the homogeneous lines lie in L.
+
+\emph{Proof.} Let u = p(P, $\pi$), s = s\_P, n = n\_$\pi$. By (i), s $\equiv$ n $\equiv$ u (mod q). Complementation maps (x, s, n, u, $\chi$) to (q$^{2}$ + 1 $-$ x, N$_0$ $-$ s, N$_0$ $-$ n, q + 1 $-$ u, 1 $-$ $\chi$) and preserves the hypotheses and the conclusion. If all homogeneous lines lie outside L, then u $\le$ q + 1 $-$ h and the first equation of Lemma 3.2 holds; if all lie in L, we pass to the complement; otherwise both equations hold. Put A = s $-$ x, B = n $-$ x; as s $\equiv$ n (mod q), A $-$ B = qD with D $\in$ $\mathbb{Z}$. When the first equation holds, A + B = (q + 1)u $-$ x and A$^{2}$ + B$^{2}$ = q$^{2}$x, so ((q + 1)u $-$ x)$^{2}$ + q$^{2}$D$^{2}$ = 2q$^{2}$x and q \textbar{} (q + 1)u $-$ x. Writing x = u + qy,
+
+\begin{Verbatim}
+(u − y)² + D² = 2u + 2qy,   s, n = x + (q/2)(u − y ± D).
+\end{Verbatim}
+
+\emph{All homogeneous lines outside L.} Here u $\le$ q + 1 $-$ h $\le$ 2, and u $\le$ 1 if h = q; in both cases 2u/q \textless{} 1. From s, n $\ge$ 0 we get ±D $\le$ u + y + 2u/q, so \textbar D\textbar{} $\le$ u + y, and therefore 2u + 2qy $\le$ (u $-$ y)$^{2}$ + (u + y)$^{2}$, that is, y(q $-$ y) $\le$ u$^{2}$ $-$ u $\le$ 2. If 1 $\le$ y $\le$ q $-$ 1, then y(q $-$ y) $\ge$ q $-$ 1, which exceeds 2 for q $\ge$ 5, and exceeds u$^{2}$ $-$ u = 0 when u $\le$ 1. Hence y $\le$ 0 or y $\ge$ q, so x $\le$ 2 or x $\ge$ q$^{2}$, and x is trivial.
+
+\emph{Mixed.} Subtracting the two equations of Lemma 3.2 and using s + n = x + (q + 1)u gives x = u + q(q $-$ 1)/2, so y = (q $-$ 1)/2. With v = u $-$ (q + 1)/2 the relation above becomes v$^{2}$ + D$^{2}$ = q$^{2}$, and s, n = (1/2)(N$_0$ + (q + 2)v ± qD). If v $\ne$ 0, then 0 \textless{} \textbar v\textbar{} $\le$ (q $-$ 1)/2 and q\textbar D\textbar{} = q$\surd$(q$^{2}$ $-$ v$^{2}$) \textgreater{} q$^{2}$ $-$ v$^{2}$, so (q + 2)\textbar v\textbar{} + q\textbar D\textbar{} \textgreater{} q$^{2}$ + \textbar v\textbar(q + 2 $-$ \textbar v\textbar) $\ge$ q$^{2}$ + q + 1; then one of s, n is negative or exceeds N$_0$. Hence v = 0 and D = ±q, which is the stated conclusion. \emph{q.e.d.}
+
+\hypertarget{collineations-of-order-q-q-prime}{%
+\section{Collineations of order q, q prime}\label{collineations-of-order-q-q-prime}}
+
+Let q = p be prime. Then P$\Gamma$L(4, q) = PGL(4, q), and a collineation g of order p lifts to a unipotent matrix; put N = g $-$ I. Its Jordan type is (2, 1, 1), (2, 2), (3, 1) or (4), and type (4) has order p only for p $\ge$ 5.
+
+\hypertarget{elations}{%
+\subsection{Elations}\label{elations}}
+
+\textbf{Theorem 4.1} (\emph{prose}). Let q be odd, C $\in$ H, and suppose that E(C, H) stabilises L. Then x is trivial.
+
+\emph{Proof.} Take n̂ = n\_H, so t\_H = 0, and put d = p(C, H) = k\_C. The group fixes every point of H and every plane through C, and is regular on the q points other than C of each line $\ell$ through C, $\ell$ not in H, and on the q planes other than H through each line m $\subset$ H, C $\notin$ m. By Proposition 2.2(b), k takes the value $\kappa$$_0$ + $\chi$($\ell$) on $\ell$ ~\{C\} and t the value $\tau$$_0$ + $\chi$(m) on those planes, with $\kappa$$_0$ = (n̂ $-$ d)/q and $\tau$$_0$ = (x $-$ n̂)/q integers. Let m $\subset$ H with C $\notin$ m, and $\pi$ $\ne$ H a plane through m. The points of $\pi$ ~m correspond to the q$^{2}$ lines through C not in H, of which $\sigma$ = s\_C $-$ d are class lines. With d\_Q = p(Q, H) = k\_Q for Q $\in$ H and t = $\tau$$_0$ + $\chi$(m), Proposition 2.2(d) for $\pi$ reads
+
+\begin{Verbatim}
+Σ_{Q ∈ m} (d_Q + t)² + q²(κ₀ + t)² + (2κ₀ + 2t + 1)σ = (n̂ + (q + 1)t)(n̂ + (q + 1)t + q),
+
+$$
+and \sum _{Q \in  m} d_Q = n_H + qχ(m); so \sum _{Q \in  m} d_Q² depends only on χ(m). Summing over the q² lines of H not through C, of which n_H - d are class lines, and using \sum _{m ∌ C} \sum _{Q \in  m} d_Q² = q(\sum _{Q \in  H} d_Q² - d²) = q(n_H(n_H + q) - d²), a direct computation gives
+$$
+text
+(q − 1)(u − v)² + (q + 1)((q − 1)d − q² + x)² = q²(2x² − 2(q² + 1)x + q²(q + 1)),
+\end{Verbatim}
+
+where u = n\_H $-$ d and v = $\sigma$. The right side is negative for (q + 3)/2 $\le$ x $\le$ q$^{2}$ $-$ (q + 1)/2, since the roots of 2x$^{2}$ $-$ 2(q$^{2}$ + 1)x + q$^{2}$(q + 1) lie in ((q + 1)/2, (q + 2)/2) and in the interval symmetric to it under x $\mapsto$ q$^{2}$ + 1 $-$ x. So x $\le$ (q + 1)/2 or q$^{2}$ + 1 $-$ x $\le$ (q + 1)/2, and x is trivial by {[}Me10{]}. \emph{q.e.d.}
+
+For q = p every elation generates E(C, H), which gives Theorem 1.2(a).
+
+\hypertarget{type-2-2}{%
+\subsection{Type (2, 2)}\label{type-2-2}}
+
+\textbf{Theorem 4.2} (\emph{prose}). Let q be an odd prime and g unipotent of type (2, 2). Then g stabilises only trivial classes.
+
+\emph{Proof.} Here $\ell$$_0$ = ker N = im N is a line, fixed pointwise. A g-invariant plane contains im N, so the fixed planes are the q + 1 planes through $\ell$$_0$, and u $\mapsto$ $\Pi$\_u = N$^{-1}$(u) is a bijection from the points of $\ell$$_0$ to these planes. A g-invariant line other than $\ell$$_0$ is $\langle$v, Nv$\rangle$ with v $\notin$ $\ell$$_0$, so it passes through u = $\langle$Nv$\rangle$ and lies in $\Pi$\_u; conversely every line through u in $\Pi$\_u is fixed. Hence at the flag (u, $\Pi$\_u) the whole pencil is fixed, every other line through u or in $\Pi$\_u lies in an orbit of length q, and each of the q lines M $\ne$ $\ell$$_0$ of the pencil is homogeneous via g. So Lemma 3.5 applies with h = q at every point u $\in$ $\ell$$_0$.
+
+Suppose x is non-trivial. Then x = (q$^{2}$ + 1)/2 and p(u, $\Pi$\_u) = (q + 1)/2 for every u $\in$ $\ell$$_0$. But by Proposition 2.2(a),(b) and the bijection u $\mapsto$ $\Pi$\_u,
+
+\begin{Verbatim}
+Σ_{u ∈ l₀} p(u, Π_u) = Σ_{u ∈ l₀} k_u + Σ_{Π ⊃ l₀} t_Π = x + 2qχ(l₀),
+\end{Verbatim}
+
+so (q + 1)$^{2}$/2 = (q$^{2}$ + 1)/2 + 2q$\chi$($\ell$$_0$), that is, q = 2q$\chi$($\ell$$_0$), which is impossible. \emph{q.e.d.}
+
+\hypertarget{type-3-1}{%
+\subsection{Type (3, 1)}\label{type-3-1}}
+
+\textbf{Theorem 4.3} (\emph{prose}). Let q $\ge$ 5 be prime and g unipotent of type (3, 1) stabilising a non-trivial class L. Let P$_0$ = ker N $\cap$ im N and $\pi$$_0$ = ker N$^{2}$. Then x = (q$^{2}$ + 1)/2, p(P$_0$, $\pi$$_0$) = (q + 1)/2 and \{s\_\{P$_0$\}, n\_\{$\pi$$_0$\}\} = \{(q + 1)/2, q$^{2}$ + (q + 1)/2\}.
+
+\emph{Proof.} A g-invariant 2-space U is either ker N or satisfies NU = $\langle$Nu$\rangle$ $\subseteq$ U $\cap$ ker N $\cap$ im N = P$_0$, so that U $\subseteq$ N$^{-1}$(P$_0$) = $\pi$$_0$; both kinds pass through P$_0$ and lie in $\pi$$_0$. So the fixed lines are exactly the q + 1 lines through P$_0$ in $\pi$$_0$. The fixed points are those of ker N and the fixed planes those containing im N. A line $\ell$ through P$_0$ in $\pi$$_0$ other than ker N and im N therefore has P$_0$ as its only fixed point and $\langle$$\ell$, im N$\rangle$ = $\pi$$_0$ as its only fixed plane, so it is homogeneous via g. Lemma 3.5 with h = q $-$ 1 gives the result. \emph{q.e.d.}
+
+\textbf{Remark 4.4} (\emph{prose}). For q = 3 the conclusion also holds, by Drudge's classification of the classes of PG(3, 3) {[}Dr99{]} (the only non-trivial parameter is 5 = (9 + 1)/2). The proof uses only that $\langle$g$\rangle$ is regular on the relevant orbits, so for any odd prime power q $\ge$ 5 it applies to the group U = \{I + aN + (a$^{2}$/2)N$^{2}$ : a $\in$ GF(q)\} (a product (I + aN + (a$^{2}$/2)N$^{2}$)(I + bN + (b$^{2}$/2)N$^{2}$) = I + (a+b)N + ((a+b)$^{2}$/2)N$^{2}$ holds as N$^{3}$ = 0), whose non-identity elements g\_a satisfy g\_a $-$ I = aN(I + aN/2) and so have the invariant subspaces, kernel and image of N (and ker(g\_a $-$ I)$^{2}$ = ker N$^{2}$), so that the same orbit counts (all non-trivial orbits of size q and the same homogeneous lines) apply: a non-trivial class stabilised by U has x = (q$^{2}$ + 1)/2. The arithmetic of Lemma 3.5 is unchanged for a prime power q: q$^{2}$ \textbar{} ((q + 1)u $-$ x)$^{2}$ implies q \textbar{} (q + 1)u $-$ x, and the remaining steps use only integers y, D and q $\ge$ 5. For q = 3: complementing if necessary so that a homogeneous line lies outside L, the first equation in the proof of Lemma 3.5 gives u $\equiv$ x (mod 3), hence u = 2, then y = 1, D$^{2}$ = 9 and \{s, n\} = \{2, 11\}; this does not use the excluded branch of the lemma.
+
+\hypertarget{type-4}{%
+\subsection{Type (4)}\label{type-4}}
+
+\textbf{Theorem 4.5} (\emph{prose}). Let q $\ge$ 5 be prime and g unipotent of type (4) stabilising a non-trivial class L; let P$_0$, $\ell$, $\pi$$_0$ be its fixed point, line and plane. Then q $\equiv$ 1 (mod 4), and, after replacing L by its complement if necessary, $\ell$ $\notin$ L, p(P$_0$, $\pi$$_0$) = q, and x = q(q + 1 $-$ w) for some 2 $\le$ w $\le$ q such that (q + w)$^{2}$ + D$^{2}$ = q(3q + 2) for an integer D with \textbar D\textbar{} $\le$ w; moreover \{s\_\{P$_0$\}, n\_\{$\pi$$_0$\}\} = \{(q/2)(2q + 2 $-$ w ± D)\}.
+
+\emph{Proof.} The lines through P$_0$ = ker N correspond to the points of V/P$_0$, and the lines in $\pi$$_0$ = ker N$^{3}$ to the lines of $\pi$$_0$; on both, g acts as a single Jordan block of size 3. So $\ell$ = ker N$^{2}$ is the only fixed line through P$_0$ and the only fixed line in $\pi$$_0$, the q other lines through P$_0$ in $\pi$$_0$ form one orbit, and all other orbits on these lines have length q. Also g is regular on $\ell$ ~\{P$_0$\} and on the planes through $\ell$ other than $\pi$$_0$ (these correspond to the points of V/$\ell$, where g acts as a block of size 2), so $\ell$ is homogeneous for (P$_0$, $\pi$$_0$). With c = $\chi$($\ell$) we get s\_\{P$_0$\} $\equiv$ n\_\{$\pi$$_0$\} $\equiv$ c (mod q) and u = p(P$_0$, $\pi$$_0$) $\in$ \{c, c + q\}. Complementation preserves all of this and replaces c by 1 $-$ c, so let c = 0.
+
+With A, B, D as in the proof of Lemma 3.5, q \textbar{} (q + 1)u $-$ x and u $\in$ \{0, q\} give x = qy. If u = 0, then s\_\{P$_0$\}, n\_\{$\pi$$_0$\} = (q/2)(y ± D) $\ge$ 0 gives \textbar D\textbar{} $\le$ y, while y$^{2}$ + D$^{2}$ = 2qy; y = 0 gives D = 0 and x = 0, trivial, so y \textgreater{} 0 and y $\ge$ q; then x = qy $\ge$ q$^{2}$, trivial. If u = q, then s\_\{P$_0$\}, n\_\{$\pi$$_0$\} = (q/2)(q + 1 + y ± D) $\le$ N$_0$ gives y + \textbar D\textbar{} $\le$ q + 1, and (q + 1 $-$ y)$^{2}$ + D$^{2}$ = 2qy; with w = q + 1 $-$ y this is (q + w)$^{2}$ + D$^{2}$ = q(3q + 2) with \textbar D\textbar{} $\le$ w, and x is non-trivial exactly when 2 $\le$ w $\le$ q. Finally, gcd(q, 3q + 2) = 1; if q $\equiv$ 3 (mod 4), the prime q divides q(3q + 2) exactly once, so q(3q + 2) is not a sum of two squares. \emph{q.e.d.}
+
+\emph{Proof of Theorem 1.1.} By Theorems 4.1 and 4.2, g is not of type (2, 1, 1) or (2, 2); Theorems 4.3 and 4.5 give (a) and (b). \emph{q.e.d.}
+
+\textbf{Corollary 4.6} (\emph{prose}). Let q $\ge$ 5 be prime, L a non-trivial class, and P a Sylow p-subgroup of its stabiliser in PGL(4, q). Then \textbar P\textbar{} $\in$ \{1, q, q$^{2}$\}. If \textbar P\textbar{} \textgreater{} 1, either all non-identity elements of P have type (3, 1), x = (q$^{2}$ + 1)/2, and they all have the same flag (P$_0$, $\pi$$_0$) and fix exactly the lines through P$_0$ in $\pi$$_0$; or \textbar P\textbar{} = q, P is generated by an element of type (4), and x is as in Theorem 4.5.
+
+\emph{Proof.} For q $\ge$ 5, (q$^{2}$ + 1)/2 $\equiv$ (q + 1)/2 $\not\equiv$ 0, 1 (mod q), so by Theorems 4.1--4.3 and 4.5 all non-identity elements of P have type (3, 1), or all have type (4). Every non-identity element of P has order p (it is unipotent of block size at most 4 \textless{} p, since q = p $\ge$ 5). If P $\ne$ 1 choose z $\in$ Z(P) of order p; every element of P commutes with z and so preserves the subspaces ker(z $-$ 1)\^{}i and im(z $-$ 1)\^{}i.
+
+\emph{Type (3, 1).} P fixes P$_0$ = P$_0$(z), $\pi$$_0$ = $\pi$$_0$(z), ker(z $-$ 1) and im(z $-$ 1), and acts on the pencil of lines through P$_0$ in $\pi$$_0$, a projective line over GF(q), as a p-group fixing two of its points. A non-trivial p-element of PGL(2, q) fixes exactly one point, so P fixes every line of the pencil. An element h $\in$ P of type (3, 1) fixes exactly the lines through P$_0$(h) in $\pi$$_0$(h), so P$_0$(h) = P$_0$ and $\pi$$_0$(h) = $\pi$$_0$, and h $\ne$ 1 fixes no line through P$_0$ outside $\pi$$_0$. Thus P acts semiregularly on these q$^{2}$ lines, and \textbar P\textbar{} divides q$^{2}$.
+
+\emph{Type (4).} P fixes the fixed point P$_0$ and the fixed line $\ell$ of z, and every h $\ne$ 1 in P fixes no point of $\ell$ other than P$_0$; so P is semiregular on these q points and \textbar P\textbar{} = q.
+
+The bound is attained: the Bruen--Drudge classes admit P$\Omega$$-$(4, q) $\cong$ PSL(2, q$^{2}$), whose Sylow p-subgroups have order q$^{2}$. \emph{q.e.d.}
+
+\textbf{Remark 4.7} (\emph{prose}). Theorem 4.5 leaves, for q = 13, the parameters 52 and 65 (and their complements). By the theorem, a class with x = 52 (respectively 65) and an element g of type (4) has, up to duality, s\_\{P$_0$\} = 130 and n\_\{$\pi$$_0$\} = 104 (respectively 169 and 78), and by Lemma 3.2 and Proposition 2.2(b) the values s\_R for R $\in$ $\ell$ and n\_$\sigma$ for $\sigma$ $\supset$ $\ell$ are then forced as well. In a basis with g = exp(N), Ne\_i = e\_\{i+1\}, the unipotent part of the centraliser of g is \{I + bN + cN$^{2}$ + dN$^{3}$\}, and multiplying such an element by g\^{}\{$-$b\} gives an elation, an element of type (2, 2), or the identity. Hence the stabiliser S of the class meets the centraliser only in $\langle$g$\rangle$, and S $\cap$ N($\langle$g$\rangle$) is the semidirect product of $\langle$g$\rangle$ by $\langle$s$\rangle$; the ambient normaliser is the semidirect product of C(g) with T = \{diag(1, $\lambda$, $\lambda$$^{2}$, $\lambda$$^{3}$)\}, and by Schur--Zassenhaus (complement conjugacy over the cyclic torus quotient N($\langle$g$\rangle$)/C(g)) a complement $\langle$s$\rangle$ may be conjugated by an element of C(g) into T; its order divides 12. The computer searches for x $\in$ \{52, 65\}, and for x = 85 when q = 17, are reported in Section 8 (Computational results 8.3 and 8.4).
+
+\hypertarget{homologies}{%
+\section{Homologies}\label{homologies}}
+
+\hypertarget{transversals-and-biaxial-homologies}{%
+\subsection{Transversals and biaxial homologies}\label{transversals-and-biaxial-homologies}}
+
+\textbf{Lemma 5.1} (\emph{Lean}). For skew lines $\ell$$_1$, $\ell$$_2$, the number of class lines meeting both is x + q($\chi$($\ell$$_1$) + $\chi$($\ell$$_2$)).
+
+\emph{Proof.} P $\mapsto$ $\langle$P, $\ell$$_2$$\rangle$ is a bijection from the points of $\ell$$_1$ to the planes through $\ell$$_2$, and a line meeting both lies in exactly one pencil (P, $\langle$P, $\ell$$_2$$\rangle$), all of whose lines meet $\ell$$_2$. So the count is $\Sigma$\_\{P $\in$ $\ell$$_1$\} (k\_P + t\_\{$\langle$P, $\ell$$_2$$\rangle$\}) = (b + q$\chi$($\ell$$_1$)) + (a + q$\chi$($\ell$$_2$)). \emph{q.e.d.}
+
+\textbf{Theorem 5.2} (\emph{prose}). Let g = diag(1, 1, µ, µ), with µ of prime order r \textbar{} q $-$ 1, stabilise L; g fixes the skew lines $\ell$$_1$, $\ell$$_2$ pointwise.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If r is odd, the class lines meeting $\ell$$_1$ and $\ell$$_2$ are all transversals through a set of points of $\ell$$_1$, or all transversals through a set of points of $\ell$$_2$, and x $\equiv$ $\chi$($\ell$$_1$) + $\chi$($\ell$$_2$) (mod q + 1).
+\item
+  If r = 2, there are integers 0 $\le$ $\alpha$, $\beta$ $\le$ q + 1 with (q + 1 $-$ 2$\alpha$)(q + 1 $-$ 2$\beta$) = (q + 1)$^{2}$ $-$ 2x $-$ 2q($\chi$($\ell$$_1$) + $\chi$($\ell$$_2$)).
+\end{enumerate}
+
+\emph{Proof.} For P $\in$ $\ell$$_1$ and Q $\in$ $\ell$$_2$, g fixes P and Q and has orbits of length r on the other points of PQ, so Proposition 2.2(b) gives $\chi$(PQ) $\equiv$ k\_P + k\_Q $-$ n̂ (mod r). If r $\ge$ 3, the difference of two rows of the 0/1 matrix ($\chi$(PQ))\_\{P,Q\} is constant modulo r with entries in \{$-$1, 0, 1\}, hence constant; so all rows are equal, or every row is constant. The count of Lemma 5.1 is then a multiple of q + 1. If r = 2, then $\chi$(PQ) $\equiv$ f(P) + f$'$(Q) (mod 2), and with $\alpha$ = \textbar f$^{-1}$(1)\textbar, $\beta$ = \textbar f$'$$^{-1}$(1)\textbar{} the count is (q + 1)($\alpha$ + $\beta$) $-$ 2$\alpha$$\beta$. \emph{q.e.d.}
+
+\hypertarget{the-full-homology-group}{%
+\subsection{The full homology group}\label{the-full-homology-group}}
+
+Let C $\notin$ H and let H(C, H), cyclic of order q $-$ 1, stabilise L. It fixes C, every point of H, every line through C, every line of H, every plane through C and H, and is regular on the q $-$ 1 points of each line CQ (Q $\in$ H) other than C, Q. Write T $\subseteq$ H for the traces of the class lines through C, S for the class lines in H, d\_Q for the number of lines of S through Q $\in$ H, e\_m = \textbar T $\cap$ m\textbar{} for a line m $\subset$ H, and take n̂ = n\_H, K = k\_C.
+
+\textbf{Lemma 5.3} (\emph{prose}). For a flag (Q, m) of H, the q $-$ 1 lines through Q in $\langle$C, m$\rangle$ other than CQ and m form one orbit; let z(Q, m) = 1 if they are class lines and 0 otherwise. Put a(Q) = d\_Q $-$ {[}Q $\in$ T{]} and b(m) = e\_m $-$ {[}m $\in$ S{]}. Then
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  a(Q) + b(m) = K + (q $-$ 1)z(Q, m) for every flag (Q, m) of H;
+\item
+  (q $-$ 1)($\Sigma$\_\{m : Q $\in$ m\} z(Q, m) $-$ {[}Q $\in$ T{]}) = x $-$ n\_H + q a(Q) for every point Q of H;
+\item
+  (q $-$ 1)($\Sigma$\_\{Q $\in$ m\} z(Q, m) $-$ {[}m $\in$ S{]}) = n\_H $-$ (q + 1)K + q b(m) for every line m of H.
+\end{enumerate}
+
+If q $\ge$ 5, then a takes values in \{$\alpha$$_0$, $\alpha$$_0$ + q $-$ 1\} and b in \{$\beta$$_0$, $\beta$$_0$ + q $-$ 1\} for some integers $\alpha$$_0$, $\beta$$_0$; writing a(Q) = $\alpha$$_0$ + (q $-$ 1)$\varepsilon$\_Q, b(m) = $\beta$$_0$ + (q $-$ 1)$\eta$\_m, E = \{Q : $\varepsilon$\_Q = 1\}, H$_1$ = \{m : $\eta$\_m = 1\}, there are integers c$_0$, µ, µ$'$ with z(Q, m) = $\varepsilon$\_Q + $\eta$\_m $-$ c$_0$ on flags, {[}Q $\in$ T{]} = $\varepsilon$\_Q + \textbar\{m $\in$ H$_1$ : Q $\in$ m\}\textbar{} $-$ µ, and {[}m $\in$ S{]} = $\eta$\_m + \textbar E $\cap$ m\textbar{} $-$ µ$'$.
+
+\emph{Proof.} (a) is Proposition 2.2(a) for the flag (Q, $\langle$C, m$\rangle$): the pencil consists of CQ, m and the orbit; k\_Q = d\_Q, and t\_\{$\langle$C,m$\rangle$\} = e\_m $-$ K by the flag (C, $\langle$C, m$\rangle$). (b) counts the class lines through Q and compares with s\_Q = x $-$ n\_H + (q + 1)d\_Q; (c) counts the class lines in $\langle$C, m$\rangle$ and compares with n\_\{$\langle$C,m$\rangle$\} = n\_H + (q + 1)(e\_m $-$ K). As the incidence graph of H is connected, (a) makes a constant modulo q $-$ 1; its range lies in {[}$-$1, q + 1{]}, of length q + 2 \textless{} 2(q $-$ 1) for q $\ge$ 5. The same holds for b. Then (a) gives z, and substituting into (b) and (c) gives the last two formulas. \emph{q.e.d.}
+
+\textbf{Theorem 5.4} (\emph{prose}). If q $\ge$ 5 and H(C, H) stabilises L, then x is trivial.
+
+\emph{Proof.} Write deg(Q) = \textbar\{m $\in$ H$_1$ : Q $\in$ m\}\textbar. Counting the lines of S through Q with the formula for {[}m $\in$ S{]} gives d\_Q = deg(Q) + \textbar E\textbar{} + q$\varepsilon$\_Q $-$ (q + 1)µ$'$, while d\_Q = a(Q) + {[}Q $\in$ T{]} = $\alpha$$_0$ + q$\varepsilon$\_Q + deg(Q) $-$ µ; so $\alpha$$_0$ = \textbar E\textbar{} $-$ (q + 1)µ$'$ + µ. Also n\_H = \textbar S\textbar{} = \textbar H$_1$\textbar{} + (q + 1)\textbar E\textbar{} $-$ N$_0$µ$'$, and Lemma 5.3(b) gives x = n\_H $-$ q$\alpha$$_0$ + (q $-$ 1)µ $-$ (q$^{2}$ $-$ 1)c$_0$. Together,
+
+\begin{Verbatim}
+x = |E| + |H₁| − µ − µ′ − (q² − 1)c₀.   (*)
+\end{Verbatim}
+
+What remains of Lemma 5.3 are the conditions (i) $\varepsilon$\_Q + deg(Q) $-$ µ $\in$ \{0, 1\} for every point Q of H, (ii) $\eta$\_m + \textbar E $\cap$ m\textbar{} $-$ µ$'$ $\in$ \{0, 1\} for every line m of H, and (iii) $\varepsilon$\_Q + $\eta$\_m $-$ c$_0$ $\in$ \{0, 1\} for every flag of H. Replacing E, H$_1$ by their complements and (c$_0$, µ, µ$'$) by (1 $-$ c$_0$, q + 1 $-$ µ, q + 1 $-$ µ$'$) preserves (i)--(iii) and turns (*) into q$^{2}$ + 1 $-$ x. By (iii), c$_0$ $\in$ \{$-$1, 0, 1, 2\}, with c$_0$ = $-$1 only if E = H$_1$ = $\varnothing$ and c$_0$ = 2 only for the complementary configuration. So we may assume c$_0$ $\in$ \{$-$1, 0\}; then (iii) says that no point of E lies on a line of H$_1$.
+
+We use two facts about PG(2, q). (F1) A nonempty proper set of k points meeting every line in µ or µ + 1 points satisfies k$^{2}$ $-$ (2µ(q + 1) + 1)k + µ(µ + 1)N$_0$ = 0, whose discriminant is 1 $-$ 4µq(q $-$ µ); hence µ $\in$ \{0, q\}, and the set is a point or the complement of a point. (F2) An arc of k points meets k(q + 1) $-$ k(k $-$ 1)/2 lines, and dually.
+
+If E = $\varnothing$, (i) says that every point lies on deg(Q) $\in$ \{µ, µ + 1\} lines of H$_1$. If H$_1$ is empty (deg $\equiv$ 0, µ $\in$ \{$-$1, 0\}) or all lines (deg $\equiv$ q + 1, µ $\in$ \{q, q + 1\}), (\emph{) gives x $\in$ \{0, 1, 2\} or x $\in$ \{q$^{2}$ $-$ 1, q$^{2}$, q$^{2}$ + 1\} directly. Otherwise (F1) gives µ $\in$ \{0, q\}, so H$_1$ is one line (µ = 0) or all lines but one (µ = q); (ii) then fixes µ$'$ and (}) gives the same six values. The case H$_1$ = $\varnothing$ is dual, and this covers c$_0$ = $-$1. So let E $\ne$ $\varnothing$ $\ne$ H$_1$ and c$_0$ = 0. A point of E lies on no line of H$_1$, so (i) gives µ $\in$ \{0, 1\}; dually µ$'$ $\in$ \{0, 1\}. If µ$'$ = 0, every line meets E in at most one point, so \textbar E\textbar{} = 1; if µ$'$ = 1, E is an arc and H$_1$ is the set of lines missing E. Dually, µ = 0 gives \textbar H$_1$\textbar{} = 1, and µ = 1 makes H$_1$ a set of lines, no three concurrent, covering every point outside E.
+
+\begin{itemize}
+\tightlist
+\item
+  µ = µ$'$ = 0: E = \{P\}, H$_1$ = \{m$_0$\} with P $\notin$ m$_0$, and x = 2.
+\item
+  µ$'$ = 0, µ = 1: h = \textbar H$_1$\textbar{} lines cover the q$^{2}$ + q points other than P, so by (F2) h$^{2}$ $-$ (2q + 3)h + 2q$^{2}$ + 2q = 0, whose discriminant $-$4q$^{2}$ + 4q + 9 is negative. The case µ$'$ = 1, µ = 0 is dual.
+\item
+  µ = µ$'$ = 1: with k = \textbar E\textbar{} and h = \textbar H$_1$\textbar, (F2) gives k(q + 1) $-$ k(k $-$ 1)/2 + h = N$_0$ = h(q + 1) $-$ h(h $-$ 1)/2 + k. The difference is (k $-$ h)(2q + 1 $-$ k $-$ h)/2. If k = h, then k$^{2}$ $-$ (2q + 5)k + 2q$^{2}$ + 2q + 2 = 0, with discriminant $-$4q$^{2}$ + 12q + 17 \textless{} 0 for q $\ge$ 5. If k + h = 2q + 1, then h$^{2}$ $-$ (2q + 1)h + 2q$^{2}$ $-$ 2q = 0, with discriminant $-$4q$^{2}$ + 12q + 1 \textless{} 0 for q $\ge$ 4.
+\end{itemize}
+
+Hence x $\in$ \{0, 1, 2\}, or x $\in$ \{q$^{2}$ $-$ 1, q$^{2}$, q$^{2}$ + 1\} by complementation. \emph{q.e.d.}
+
+\textbf{Remark 5.5} (\emph{prose}). For q = 3 the last case has the solution k = 4, h = 3, a conic and its three skew lines, giving x = 5; a class of PG(3, 3) with x = 5 stabilised by H(C, H) exists (it is among the classes of Drudge's classification {[}Dr99{]}; the stored PG(3, 3), x = 5 class of the certificate kit is an example). For q = 4 a hyperoval and its six skew lines satisfy (i)--(iii) with x = 10, but there Lemma 5.3 does not give the two-value structure.
+
+\hypertarget{semisimple-elements-of-order-prime-to-qq-1}{%
+\section{Semisimple elements of order prime to q(q $-$ 1)}\label{semisimple-elements-of-order-prime-to-qq-1}}
+
+\textbf{Lemma 6.1} (\emph{prose}). Let g stabilise L and fix a line $\ell$, and let r be a prime dividing q + 1 (q odd if r = 2).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  If every $\langle$g$\rangle$-orbit on the points of $\ell$ has length divisible by r, then n\_$\pi$ $\equiv$ $\chi$($\ell$) and s\_P $\equiv$ x $-$ $\chi$($\ell$) (mod r) for all planes $\pi$ and points P.
+\item
+  If every orbit on the planes through $\ell$ has length divisible by r, then n\_$\pi$ $\equiv$ x $-$ $\chi$($\ell$) (mod r) for all planes $\pi$.
+\end{enumerate}
+
+\emph{Proof.} k is constant on orbits, so r \textbar{} $\Sigma$\_\{P $\in$ $\ell$\} k\_P = n̂ + q$\chi$($\ell$) $\equiv$ n̂ $-$ $\chi$($\ell$) (mod r); and n\_$\pi$ $\equiv$ n̂, s\_P $\equiv$ x $-$ n̂ (mod r) because r \textbar{} q + 1. (ii) is dual. \emph{q.e.d.}
+
+Let g $\in$ PGL(4, q) have prime order r $\nmid$ q(q $-$ 1) and stabilise L, and let d = ord\_r(q) $\in$ \{2, 3, 4\}. A lift A can be chosen with A\^{}r = I.
+
+\textbf{Theorem 6.2} (\emph{Lean: the congruence r \textbar{} x when r \textbar{} q$^{2}$ + 1 and r \textbar{} x(q$^{2}$ + q + 1); prose: the rest}). If d = 4, then r \textbar{} x and r \textbar{} q$^{2}$ + 1 $-$ x.
+
+\emph{Proof.} The minimal polynomial of A is irreducible of degree 4, so g fixes no line and all line orbits have length r. Hence r \textbar{} \textbar L\textbar{} = x(q$^{2}$ + q + 1), and r $\nmid$ q$^{2}$ + q + 1 because r \textbar{} q$^{2}$ + 1. \emph{q.e.d.}
+
+\textbf{Theorem 6.3} (\emph{Lean: the auxiliary fact r $\nmid$ q + 1 when r \textbar{} q$^{2}$ + q + 1; prose: the rest, including the flag-count congruences}). If d = 3, then g fixes exactly one point P$_0$ and one plane H$_0$, P$_0$ $\notin$ H$_0$, and no line. Moreover s\_\{P$_0$\} $\equiv$ n\_\{H$_0$\} $\equiv$ 0 (mod r), s\_\{P$_0$\} + n\_\{H$_0$\} $\equiv$ x (mod q + 1), and x(x $-$ 1)/2 + n\_\{H$_0$\}(n\_\{H$_0$\} $-$ x) $\equiv$ 0 (mod q + 1). If s\_\{P$_0$\} = N$_0$ (respectively n\_\{H$_0$\} = N$_0$), then L ~star(P$_0$) (respectively L ~line(H$_0$)) is a g-invariant class with parameter x $-$ 1.
+
+\emph{Proof.} A = 1 $\oplus$ B with B irreducible on a 3-space W; the invariant subspaces are sums of $\langle$v$_0$$\rangle$ and W, so g fixes no line and all other points, lines and planes lie in orbits of length r. The orbits of lines through P$_0$ and in H$_0$ give the divisibilities; the residue relation of Section 2 and {[}GM14{]} give the rest; and a class containing a class with parameter 1 differs from it by a class. \emph{q.e.d.}
+
+\textbf{Theorem 6.4} (\emph{prose}). Let d = 2 and r odd, and let A be the lift of g with A\^{}r = I. Up to conjugacy A is one of
+
+(C1) I$_2$ $\oplus$ B, fixing a line $\ell$$_1$ pointwise and a skew line $\ell$$_2$; then x $\equiv$ $\chi$($\ell$$_1$) + $\chi$($\ell$$_2$) (mod r);
+
+(C2) B $\oplus$ B$'$ with different eigenvalue pairs (r $\ge$ 5), fixing two skew lines $\ell$$_1$, $\ell$$_2$; then $\chi$($\ell$$_1$) = $\chi$($\ell$$_2$) = c, x $\equiv$ 2c (mod r), and r(q + 1) \textbar{} a(a + q) + b(b + q) + q(q + 1)$^{2}$ c;
+
+(C3) B $\oplus$ B, a GF(q$^{2}$)-scalar fixing every line of a regular spread; then x $\in$ \{0, q$^{2}$ + 1\},
+
+where B and B$'$ are companion matrices of irreducible quadratic polynomials over GF(q): since A\^{}r = I, every eigenvalue of A is an r-th root of unity (paired as $\zeta$, $\zeta$\^{}q = $\zeta$\^{}\{$-$1\}), the minimal polynomial of A divides x\^{}r $-$ 1, and det A = 1.
+
+\emph{Proof.} (C1) g fixes no point of $\ell$$_2$ and no plane through $\ell$$_1$, so Lemma 6.1(i) on $\ell$$_2$ and (ii) on $\ell$$_1$ give n̂ $\equiv$ $\chi$($\ell$$_2$) and x $-$ n̂ $\equiv$ $\chi$($\ell$$_1$). (C2) Lemma 6.1(i) on both lines gives $\chi$($\ell$$_1$) $\equiv$ $\chi$($\ell$$_2$), and (ii) gives x $\equiv$ 2c; all orbits in the pencil identity on $\ell$$_1$ have length r. (C3) follows from Theorem 6.5. \emph{q.e.d.}
+
+\textbf{Theorem 6.5} (\emph{prose}). Let g stabilise L and fix every line of a line spread S, and let a prime r \textbar{} q + 1 divide the length of every $\langle$g$\rangle$-orbit on points (q odd if r = 2). Then x $\in$ \{0, q$^{2}$ + 1\}.
+
+\emph{Proof.} By Lemma 6.1(i), $\chi$($\ell$) $\equiv$ n̂ (mod r) for every $\ell$ $\in$ S, so either all lines of S are in L or none is, and x = \textbar L $\cap$ S\textbar{} $\in$ \{0, q$^{2}$ + 1\}. \emph{q.e.d.}
+
+\textbf{Corollary 6.6} (\emph{prose}). For odd q, a fixed-point-free involution of PGL(4, q) stabilises only classes with x $\in$ \{0, q$^{2}$ + 1\}.
+
+\emph{Proof.} A lift satisfies A$^{2}$ = $\lambda$I with $\lambda$ a non-square, so A is a GF(q$^{2}$)-scalar; it fixes the lines of a regular spread and all its point orbits have length 2. \emph{q.e.d.}
+
+Theorems 6.2, 6.3, 6.4, 5.2 and Corollary 6.6 prove Theorem 1.3.
+
+\hypertarget{small-fields}{%
+\section{Small fields}\label{small-fields}}
+
+\hypertarget{q-7}{%
+\subsection{q = 7}\label{q-7}}
+
+For q = 7 the non-trivial parameters not excluded by published results are 18, 21, 24, 25 up to complements, and 25 occurs {[}BD99{]}. With the help of a computer, {[}B7a{]} shows that classes with x $\in$ \{18, 21, 24\} have trivial stabiliser, that only trivial classes admit an element of order 19, and that a non-trivial class admitting an element of order 5 or 7 has x = 25. The prime orders in PGL(4, 7) are 2, 3, 5, 7, 19. Our results give by hand:
+
+\begin{itemize}
+\tightlist
+\item
+  order 5 (ord$_5$(7) = 4): 5 \textbar{} x by Theorem 6.2, so x = 25;
+\item
+  order 7: x = 25 by Theorem 1.1, as 7 $\equiv$ 3 (mod 4);
+\item
+  order 19 (ord$_1$$_9$(7) = 3): Theorem 6.3 and the modular equality leave only x = 18 with s\_\{P$_0$\} = n\_\{H$_0$\} = 57; then star(P$_0$) $\cup$ line(H$_0$) $\subseteq$ L, and removing it leaves a class with x = 16, which does not exist in PG(3, 7) {[}B7c{]} --- so this exclusion uses the computer-assisted non-existence result of {[}B7c{]};
+\item
+  order 2: fixed-point-free involutions are excluded by Corollary 6.6; order 3: biaxial homologies satisfy x $\equiv$ $\chi$($\ell$$_1$) + $\chi$($\ell$$_2$) (mod 8), which excludes x = 21.
+\end{itemize}
+
+Homologies and biaxial involutions, and the remaining elements of order 3, are not decided by our methods. These statements reproduce by hand the computer-assisted results of {[}B7a{]} for the orders 5, 7, 19 and part of the order-2 and order-3 restrictions; the involution homology and the remaining order-3 (and biaxial involution) cases of {[}B7a{]} are not recovered here. No priority is claimed over them.
+
+\hypertarget{q-9}{%
+\subsection{q = 9}\label{q-9}}
+
+Whether PG(3, 9) contains a class with x = 36 or 37 is open {[}B9{]}. The prime orders in PGL(4, 9) are 2, 3, 5, 7, 13, 41, and for a class L with x $\in$ \{36, 37\} the theorems above give:
+
+\begin{itemize}
+\tightlist
+\item
+  order 41 (ord$_4$$_1$(9) = 4): excluded, since 41 $\nmid$ 36, 37;
+\item
+  order 5 (ord$_5$(9) = 2): type (C3) is excluded, and type (C2) for x = 36, both by Theorem 6.4; for x = 37 type (C2) is excluded by the arithmetic of Theorem 6.4 too: with c = 1, a = 1 + 5$\alpha$, b = 1 + 5$\beta$, $\alpha$ + $\beta$ = 7, the number a(a + 9) + b(b + 9) + 9$\cdot$100$\cdot$1 equals 1305 + 25($\alpha$$^{2}$ + $\beta$$^{2}$) $\equiv$ 30 (mod 50), which is not divisible by 5$\cdot$10 = 50; type (C1) requires exactly one of $\ell$$_1$, $\ell$$_2$ in L for x = 36 and both for x = 37;
+\item
+  order 2: fixed-point-free involutions are excluded. For a biaxial involution, Theorem 5.2(b) with q = 9 reads (5 $-$ $\alpha$)(5 $-$ $\beta$) = 7 $-$ (9/2)($\chi$($\ell$$_1$) + $\chi$($\ell$$_2$)) for x = 36 and (5 $-$ $\alpha$)(5 $-$ $\beta$) = 13/2 $-$ (9/2)($\chi$($\ell$$_1$) + $\chi$($\ell$$_2$)) for x = 37; so for x = 36 both axes are class lines and \{$\alpha$, $\beta$\} = \{3, 6\} (up to complementing both sets), and for x = 37 exactly one axis is a class line and \{$\alpha$, $\beta$\} = \{3, 4\} (again up to complementing both sets). In the proof of Theorem 5.2(b) the 100 transversals of the axes are all fixed and determined by the two sets; the normaliser orbit enumeration of the search package (Section 8) leaves 2 configurations of these transversals for x = 36 and 4 for x = 37;
+\item
+  order 3: the elation group E(C, H) (order 9) and the group U of Remark 4.4 (order 9) are excluded, since (81 + 1)/2 = 41;
+\item
+  orders 13 and 7 (ord(9) = 3): Theorem 6.3 leaves, for x = 36, (s\_\{P$_0$\}, n\_\{H$_0$\}) $\in$ \{(26, 0), (0, 26)\} for order 13 and \{(56, 0), (0, 56), (70, 56), (56, 70)\} for order 7; for x = 37 it leaves (26, 91), (91, 26) for order 13 and (56, 21), (21, 56), (56, 91), (91, 56) for order 7, the cases with 91 = N$_0$ having star(P$_0$) or line(H$_0$) in L, so that removing it leaves an invariant class with x = 36 and n\_\{H$_0$\} = 0 or s\_\{P$_0$\} = 0. The cases with n\_\{H$_0$\} = 0 or s\_\{P$_0$\} = 0 are affine classes or their duals, and these were excluded in {[}B-aff{]}.
+\end{itemize}
+
+The remaining cases were searched by computer; the results, which are not certified beyond what Section 10 records, are collected in Section 8. Table 1 summarises the status for q = 9.
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+x = 36
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+x = 37
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+41 & & excluded (Thm. 6.2) & excluded (Thm. 6.2) \\
+13 & & excluded (Thm. 6.3 + {[}B-aff{]}, unpublished) & excluded (Thm. 6.3 + {[}B-aff{]}, unpublished) \\
+7 & & excluded (CR 8.2 + {[}B-aff{]}, unpublished)∗ & excluded (CR 8.2 + {[}B-aff{]}, unpublished)∗ \\
+5 & (C3) & excluded (Thm. 6.5) & excluded (Thm. 6.5) \\
+5 & (C2) & excluded (Thm. 6.4) & excluded (Thm. 6.4) \\
+5 & (C1) & open & open \\
+3 & E(C, H), U (order 9) & excluded (Thm. 4.1; Rem. 4.4) & excluded (Thm. 4.1; Rem. 4.4) \\
+3 & single elation, (2, 2), (3, 1) & open & open \\
+2 & fixed-point-free & excluded (Cor. 6.6) & excluded (Cor. 6.6) \\
+2 & biaxial & excluded (CR 8.1)∗ & open \\
+2 & homology, Baer & open & open \\
+\end{longtable}}
+
+Table 1: Collineations of prime order of a putative class in PG(3, 9) with x $\in$ \{36, 37\}. Entries marked ∗ rest on the computational results (CR) of Section 8; all of them are solver results, except that the biaxial-involution part of CR 8.1 (x = 36) is certified (Section 10, Table 2, conditional on the encoding and the orbit enumeration); the labels are those of Table 3. The row of order 3 labelled E(C, H), U (order 9) refers to those two subgroups: it does not exclude a single elation or a single element of type (3, 1) of order 3 (row ``single elation, (2, 2), (3, 1)'': open). The order-7 rows use, in addition to CR 8.2, the affine exclusion of {[}B-aff{]} for the cases with n\_\{H$_0$\} = 0 or s\_\{P$_0$\} = 0 (\S{}7.2).
+
+\hypertarget{computational-results}{%
+\section{Computational results}\label{computational-results}}
+
+The results in this section were obtained with a computer. Each says that certain systems of constraints have no solution. The solver used for the original searches, CP-SAT (OR-Tools 9.15), reports infeasibility but does not produce a certificate that can be checked independently. We therefore state these results separately, as computational results; none of them is used in any proof of Sections 2--6, and Table 1 (Section 7.2) marks the entries that depend on them. In each case the reduction to finitely many subproblems combines the hand argument of the earlier sections with the orbit enumerations of the shipped search package (normaliser actions, representatives and cube lists are computational records in \texttt{supplement\_\allowbreak search/\allowbreak }); only the infeasibility of the resulting subproblems is checked by certificates. In particular the two verified biaxial instances certify two infeasible configurations; their exhaustiveness up to the normaliser is part of that enumeration record.
+
+Models. For a group $\Gamma$ $\le$ PGL(4, q) and a parameter x, a $\Gamma$-invariant class corresponds to a 0/1 vector on the $\Gamma$-orbits of lines that satisfies, for every incident point--plane pair (P, $\pi$), Penttila's condition s\_P + n\_$\pi$ $-$ x = (q + 1) p(P, $\pi$). Our models add, as redundant constraints, the potentials and identities of Proposition 2.2 (n̂, k, t, the line sums, the moment identities and the pencil identity) and, where stated, the inequalities of Proposition 3.3. Large cases are split into subproblems by fixing $\chi$ on chosen $\Gamma$-orbits of lines, up to the normaliser of $\Gamma$; some subproblems are discarded before the solver is called, by exact integer checks derived from Proposition 2.2, which are described below.
+
+Certificates. The supplementary material contains, for every subproblem behind the results below, a re-encoding as a 0/1 linear (pseudo-Boolean) feasibility problem in OPB format: Penttila's condition, with the potentials of Proposition 2.2 as 0/1 indicator variables. A proof-logging pseudo-Boolean solver (RoundingSat) can refute these instances, and the refutations can be checked by an independent checker (VeriPB). Section 10 records which families are certified and were run; all instances not certified remain solver results. The kit also generates the second-stage q = 17 families of Computational result 8.3 (the 19 448 choices of the split of cube 12 and the 136 choices that survive the pencil checks); these were not run for certificates (Section 10.3).
+
+\hypertarget{pg3-9}{%
+\subsection{PG(3, 9)}\label{pg3-9}}
+
+\textbf{Computational result 8.1} (\emph{solver result; certified in part}). In PG(3, 9), no class with x $\in$ \{36, 37\} admits a collineation of order 13, no class with x = 37 admits a collineation of order 5 of type (C2), and no class with x = 36 admits a biaxial involution.
+
+For order 13, the four cases left by Theorem 6.3 (Section 7) are each infeasible in 47--69 s; the two with x = 36 are affine classes and their duals, and the two with x = 37 reduce to them by removing line(H$_0$) or star(P$_0$), so all four also follow from {[}B-aff{]}. For type (C2) the whole model is infeasible in under 1 s. The order-13 and type (C2) parts of CR 8.1 are cross-checks of hand proofs: those cases are already excluded in Section 7.2 by Theorem 6.3 with {[}B-aff{]}, and by Theorem 6.4 with the mod-50 arithmetic. For a biaxial involution with x = 36, Lemma 5.1 and Theorem 5.2(b) restrict the transversal configurations as above, the normaliser orbit enumeration of the search package leaves two of them, and both are infeasible in 32 s.
+
+\textbf{Computational result 8.2} (\emph{solver result; certified in part}). In PG(3, 9), no class with x $\in$ \{36, 37\} admits a collineation of order 7.
+
+After Theorem 6.3, the affine cases excluded in {[}B-aff{]} and duality, the cases left are (s\_\{P$_0$\}, n\_\{H$_0$\}) = (70, 56) for x = 36 and (56, 21) for x = 37. We split each by the set of $\langle$g$\rangle$-orbits of lines through P$_0$ and of lines in H$_0$ that lie in L; up to the normaliser of $\langle$g$\rangle$ this gives 9438 subproblems per case. In a subproblem $\chi$ is known on all lines through P$_0$ and in H$_0$, so s\_Q (Q $\in$ H$_0$), n\_$\pi$ (P$_0$ $\in$ $\pi$), n̂, k\_\{P$_0$\}, k\_Q, t\_$\pi$ and t\_\{H$_0$\} are determined. For Q $\in$ H$_0$, the line sum and the pencil identity on P$_0$Q give the sum $\sigma$\_Q and the sum of squares V\_Q of k over the 8 points R $\ne$ P$_0$, Q of P$_0$Q. The flags (R, $\langle$P$_0$, m$\rangle$), for m through Q a line of H$_0$, confine each such k\_R to the integers for which k\_R + t\_\{$\langle$P$_0$,m$\rangle$\} = p(R, $\langle$P$_0$, m$\rangle$) lies between $\chi$(P$_0$Q) and q + $\chi$(P$_0$Q) for all m; dually for the planes through the lines of H$_0$. Requiring ($\sigma$\_Q, V\_Q) to be the sum and the sum of squares of 8 integers in that range, and the number of class lines through Q in $\langle$P$_0$, m$\rangle$ other than P$_0$Q and m to lie in {[}0, 8{]}, eliminates 8823 subproblems for x = 36 and 8345 for x = 37 by exact arithmetic. The solver shows all the others infeasible, most within 60 s; the hardest needed the constraints of Proposition 3.3 (x = 36, up to 1543 s) or the moment identities of Proposition 2.2(c),(d) (x = 37, up to 333 s, a few only after a change of the solver's random seed).
+
+Open cases. The other entries of Table 1 are open. For biaxial involutions with x = 37, Theorem 5.2(b) restricts the set sizes as in Section 7.2 and the normaliser orbit enumeration leaves four configurations; splitting by n̂ and by the parities of k on the axes gives 80 subproblems, of which 76 are infeasible. The other four stay undecided: split further by s at one point of an axis they give 18 pieces, of which 12 are undecided after 400--900 s each, and two of the four, run whole with lex-leader symmetry breaking, are undecided after 7012 s and 4006 s. Whole-case models for type (C1) of order 5, homology involutions and single elements of order 3 stay undecided after 900--1800 s.
+
+\hypertarget{pg3-13-and-pg3-17}{%
+\subsection{PG(3, 13) and PG(3, 17)}\label{pg3-13-and-pg3-17}}
+
+\textbf{Computational result 8.3} (\emph{solver result; certified in part}). No class with x = 52 in PG(3, 13), and no class with x = 85 in PG(3, 17), admits a collineation of order q.
+
+By Theorems 1.1 and 4.5, such a collineation g has type (4), $\ell$ $\notin$ L after complementation, the q other lines through P$_0$ in $\pi$$_0$ lie in L, and up to duality (s\_\{P$_0$\}, n\_\{$\pi$$_0$\}) = (130, 104), respectively (204, 187); the case $\ell$ $\in$ L does not arise, since q$^{2}$ + 1 $-$ x (118, respectively 205) is not a multiple of q. The q$^{2}$ lines through P$_0$ outside $\pi$$_0$ form q orbits of $\langle$g$\rangle$, on which the normaliser of $\langle$g$\rangle$ acts as c $\mapsto$ µc + $\nu$ with µ a square. Fixing the set of class orbits among them determines $\chi$ on every line through P$_0$, hence p(P$_0$, $\pi$) and n\_$\pi$ for every plane $\pi$ with P$_0$ $\in$ $\pi$; where Proposition 3.3 is then tight, the pencil lines are homogeneous, and Lemma 3.2 with Proposition 2.2(b) fixes s and n on their other points and planes. For x = 52 all 13 such subproblems are infeasible within 5 s each. For x = 85, 97 of the 98 are infeasible within about 20 s each. The last is split further by the set of class orbits among the q$^{2}$ lines of $\pi$$_0$ not through P$_0$ (19448 choices). As in Computational result 8.2, the line sums and pencil identities on the lines through P$_0$ (whose planes all contain P$_0$) and on the lines of $\pi$$_0$ not through P$_0$ (whose points all lie in $\pi$$_0$) give the sum and the sum of squares of the unknown potentials on each such line; requiring them to be realisable eliminates all but 136 choices, and these are infeasible in about 12 s each. The same procedure finds the known classes with x = 10 in PG(3, 5).
+
+\textbf{Computational result 8.4} (\emph{solver result; certified in part}). Let g = exp(N) be of type (4) in PGL(4, 13) and T = \{diag(1, $\lambda$, $\lambda$$^{2}$, $\lambda$$^{3}$)\} as in Remark 4.7. No class with x $\in$ \{52, 65\} in PG(3, 13) admits $\langle$g, s$\rangle$ for an element s $\in$ T of order 3, 4, 6 or 12; in particular none admits the stabiliser PGL(2, 13) of a twisted cubic.
+
+Each of these eight models is infeasible within 35 s. For x = 65 with $\langle$g$\rangle$ alone the question is open: the checks used for Computational result 8.3 eliminate far fewer subproblems (507 of 1287 in orientation (169, 78), none of the 156 in (78, 169)), and the subproblems tried stay undecided after 120--150 s, also with Proposition 2.2(c),(d) added.
+
+\hypertarget{checks}{%
+\subsection{Checks}\label{checks}}
+
+All identities of Proposition 2.2 and Lemma 3.2, and the inequality of Proposition 3.3, were checked exactly on classes of PG(3, 3) (x = 5) and PG(3, 5) (x = 10, 12, 13) and their complements; equality in Proposition 3.3 occurs exactly at homogeneous triples. These identity checks were repeated by an independent program written from the definitions on the five stored classes and two complements (Section 10.2). The remaining checks of this subsection --- the symbolic algebra, the exhaustive searches for q $\le$ 53, the q = 3, 4, 5, 7 system, and the CP-SAT consistency runs --- are the records of the original search and were not re-run here (Section 10.4). The conditions used in the proofs of Theorems 4.3 and 4.5 were searched exhaustively for every prime q $\le$ 53, with results agreeing with the theorems, and the 0/1 system (i)--(iii) in the proof of Theorem 5.4 was solved for q = 3, 4, 5, 7. Independently, CP-SAT models of classes invariant under a given element agree with every exclusion above in the cases run for q $\in$ \{3, 5, 7, 11\} that terminated, and find classes with x = 13, 25 and 61 stabilised by an element of type (3, 1) in PG(3, 5), PG(3, 7) and PG(3, 11). In PG(3, 5), the elementary abelian group of order 25 of Siegel transformations of an elliptic quadric with a common singular point (all of type (3, 1), with a common flag) stabilises a class with x = 13 and none with x = 10 or 12, as Corollary 4.6 allows. The planar checks of Section 8.1 and the checks of Computational result 8.3 pass the trivial classes and the classes with x = 10 in PG(3, 5) admitting an element of type (4), and the models with Proposition 2.2(c),(d) added still find these classes.
+
+\hypertarget{open-problems}{%
+\section{Open problems}\label{open-problems}}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Does any of the type-(4) values of Theorem 1.1(b) occur for q $\ge$ 13? A proof for x = 52 (q = 13) and x = 85 (q = 17), where Computational result 8.3 gives a negative answer, would already be of interest; x = 65 (q = 13) is open even computationally.
+\item
+  For q = p\^{}h with h $\ge$ 2, an element of order p is not regular on the points of a line; Lemma 3.2 only asks for constant potentials on the pencil, which need not hold, and the group argument of Remark 4.4 needs the subgroup of order q. Which single elements of order p can stabilise a non-trivial class?
+\item
+  Homologies of prime order r \textless{} q $-$ 1, biaxial involutions and homology involutions do stabilise non-trivial classes (for instance the Bruen--Drudge classes). Which parameters do they allow?
+\item
+  For q = 9: type (C1) of order 5, homology involutions, biaxial involutions for x = 37, single elations and the other elements of order 3, and the Baer involution; and proofs, or certified computations, for the entries of Table 1 still marked ∗ (the biaxial involution at x = 36 is certified, Section 10).
+\end{enumerate}
+
+\hypertarget{verification}{%
+\section{Verification}\label{verification}}
+
+\hypertarget{pinned-revision-and-lean-battery}{%
+\subsection{Pinned revision and Lean battery}\label{pinned-revision-and-lean-battery}}
+
+The Lean 4 development is at commit \texttt{db65001}, on Lean 4.25.0 with Mathlib v4.25.0 (\texttt{1ccd71f8}), in a
+separate Lean project at a pinned toolchain. It has two files: \texttt{CLPG3Q/\allowbreak Potentials.\allowbreak lean} (1 991 lines; 70 lemmas and theorems --- 64 under
+\texttt{theorem}/\texttt{lemma} and 6 \texttt{@{[}simp{]}} lemmas --- over two structures, \texttt{Proj3}, the finite incidence model of
+PG(3, q), and \texttt{CLData}, a class with its weights and parameter, with 13 further definitions) and
+\texttt{CLPG3Q/\allowbreak Model.\allowbreak lean} (137 lines: the concrete model \texttt{pg2\ :\ Proj3\ 2} of PG(3, 2), 15 points, 35 lines and
+15 planes as bit-mask tables with every field closed by \texttt{decide}; the empty class \texttt{pg2Empty\ :\ CLData\ pg2}; the star class \texttt{pg2Star\ P0\ :\ CLData\ pg2} of a point \texttt{P0} --- the lines through \texttt{P0}, parameter
+\texttt{x\ =\ 1}, weights the indicator of \texttt{P0}; and the five theorems \texttt{exists\_proj3}, \texttt{exists\_class},
+\texttt{pg2Star\_x}, \texttt{pg2Star\_line}, \texttt{exists\_star\_class}). The battery audits 75 statements (the 70
+lemmas and theorems of \texttt{Potentials.\allowbreak lean} and the 5 theorems of \texttt{Model.\allowbreak lean}); \texttt{gate.sh} prints the number
+of declarations in its REQUIRED list that it checked for standard axioms (20). \texttt{pg2Empty} and the star of
+a point are the classes formalised on \texttt{pg2}; the star is a trivial class with \texttt{x\ =\ 1} and non-zero
+characteristic function. Building that model exposed and repaired a defect of the incidence
+field: \texttt{plane\_convex}, first stated without a hypothesis \texttt{P\ ≠\ Q}, is refutable
+(\texttt{proj3\_false\ :\ (S\ :\ Proj3\ q)\ →\ False}, \texttt{records/\allowbreak proj3\_\allowbreak vacuity.\allowbreak lean}), so \texttt{Proj3} was empty and every
+conditional Lean statement of the earlier revisions was vacuously true; the field now carries \texttt{P\ ≠\ Q}
+(the five uses already had distinct points), and \texttt{pg2} shows the corrected structure is inhabited. The
+verification battery was run on the pinned tree (report \texttt{records/\allowbreak battery\_\allowbreak db65001/\allowbreak report.\allowbreak md}; layer 8:
+\texttt{records/\allowbreak battery\_\allowbreak db65001/\allowbreak summary.\allowbreak md} and \texttt{records/\allowbreak layer8\_\allowbreak notes.\allowbreak md}):
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+build (\texttt{lake\ build\ CLPG3Q}) & exit 0, 3 019 jobs \\
+\texttt{gate.sh} & PASS (20 declarations of its REQUIRED list, standard axioms only --- the REQUIRED list is separate from the 75 audited statements) \\
+\texttt{tests/\allowbreak tamper.\allowbreak sh} & 6/6 planted defects rejected, tree restored \\
+conclusion mutations & 149 of 153 rejected; 4 survivors, all benign: the two helper \texttt{q1ne} mutants (\texttt{((q\ :\ ℤ)\ +\ 1)\ ≠\ 0} mutated to \texttt{≠\ 1} and \texttt{+\ 2}, both still true for q \textgreater{} 0, proofs compile) and two mutants of the new statements \texttt{pg2Star\_x} and \texttt{pg2Star\_line} that change the chosen point \texttt{0} to \texttt{1} (the statements remain true and their proofs compile) \\
+contradiction probe & none detected (75 statements audited: 43 probed ok, 32 without hypotheses) \\
+hypothesis ablation (layer 6) & 19 needed, 0 unused, 0 skipped, controls compile \\
+unused-variable linter & 0 warnings (library and scratch) \\
+satisfiability (layer 8) & run in full: 7 of 75 statements certified (the arithmetic lemmas \texttt{d4\_dvd} and \texttt{d3\_not\_dvd\_q1} with explicit natural-number witnesses, and the closed statements \texttt{exists\_proj3}, \texttt{exists\_class}, \texttt{pg2Star\_x}, \texttt{pg2Star\_line}, \texttt{exists\_star\_class}); 62 unresolved (51 hypothesis-free, 11 with hypotheses), 6 statement-invalid (harness-generated test statements, malformed for the declarations scoped by the section variable \texttt{(D\ :\ CLData\ S)}; not defects of the theorems). For each unresolved statement the search generates a closed existential statement --- a witness for the integer parameters, or for the structure or class where one occurs (57 records cite \texttt{Inhabited\ (Proj3\ …)}) --- and proposes no witness term; unresolved is recorded, not a pass \\
+bridge inventory (layer 9) & 30 notions, 7 with a defining or bridge lemma; 23 without: the 8 definitions of the abstract model named in the inventory (\texttt{Proj3}, \texttt{ptsOn}, \texttt{linesThrough}, \texttt{linesIn}, \texttt{planesThrough}, \texttt{flagLines}, \texttt{CLData}, \texttt{p}), and the 15 definitions of \texttt{Model.\allowbreak lean} (index types, mask tables, incidence tests, \texttt{pg2}, \texttt{pg2Empty}, \texttt{starChi}, \texttt{starW}, \texttt{pg2Star}) \\
+\end{longtable}}
+
+Axioms: every declaration depends only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorryAx}.
+Layer 8 certified the two arithmetic lemmas and the five closed statements; the remaining
+statements are recorded unresolved (not as a pass): the structure is now inhabited, but the witness
+search produces a closed existential statement and proposes no witness term for it. The failure
+reasons differ: for most statements the generated existential mentions the structure \texttt{Proj3\ q}
+(and its validation cites \texttt{Inhabited\ (Proj3\ q)}), while a few (for instance \texttt{flag\_ineq\_core},
+\texttt{homog\_core}) quantify only over integers and a hypothesis; in both cases no witness was found.
+Layer 10 (definition bridges): no separate bridge module was written; the abstract model's fields are the
+paper's notions. Of the 30 inventory entries 7 have a defining/bridge lemma (\texttt{s\_eq}, \texttt{w\_eq}, \texttt{k\_spec},
+\texttt{t\_spec}, \texttt{n\_eq}, \texttt{pencil\_identity}, \texttt{W\_eq}); the other 23 are the 8 abstract-model definitions named
+above and the 15 definitions of \texttt{Model.\allowbreak lean}. Layer 11 (anchors):
+the declarations are cited with file anchors at the pinned tree, e.g.~Lemma 2.1 at
+\src{CLPG3Q/Potentials.lean}{233}, the flag formula at \src{CLPG3Q/Potentials.lean}{242}, Proposition 2.2(a) at
+\src{CLPG3Q/Potentials.lean}{714}, the pencil identity at \src{CLPG3Q/Potentials.lean}{1425}, Proposition 3.3 at
+\src{CLPG3Q/Potentials.lean}{1536}, Lemma 5.1 at \src{CLPG3Q/Potentials.lean}{1836}, Theorem 6.2's congruence at
+\src{CLPG3Q/Potentials.lean}{1962}. Layer 12 (review): the deposit's \texttt{REVIEW\_TRIAGE.md} records the independent reviews and the disposition of every finding. Layer 13 (blind re-formalization): a 770-word extract of the prose of
+Sections 2 and 3 (Lemma 2.1, Proposition 2.2, Lemma 3.2, Proposition 3.3; all Lean names removed) was given
+to a model that wrote neither the proof nor a review; it returned 12 Lean statements, which type-check on
+the pinned toolchain with \texttt{sorry} (12 warnings, 0 errors). All 12 have the same conclusions as the
+corresponding declarations. The difference is structural: the blind structure takes k, t, n̂ as
+unconstrained fields (the defining relations appear only in comments), so its statements of
+Proposition 2.2(b)--(e) state the formulas the potentials must satisfy, not consequences of their
+definitions; the Lean module defines k, t and proves the defining equations. The statements were
+compared by inspection, not by a compiled equivalence. Limits: the blind
+check covers Lemma 2.1, Proposition 2.2, Lemma 3.2 and Proposition 3.3 only, and the comparison is by
+inspection, not a compiled second file; the interpretation gap is narrowed, not closed.
+
+\hypertarget{fresh-checks-of-the-identities-and-of-section-7}{%
+\subsection{Fresh checks of the identities and of Section 7}\label{fresh-checks-of-the-identities-and-of-section-7}}
+
+\texttt{checks/\allowbreak fresh\_\allowbreak ids.\allowbreak py}, written from the definitions with its own finite-field arithmetic and its own
+point/line/plane enumeration (no kit module is imported), checked the five stored classes of the
+certificate kit (PG(3, 3) x = 5; PG(3, 5) x = 10, 10 type (4), 12, 13) and two complements: every identity
+of Lemma 2.1 and Proposition 2.2(a)--(e) holds on every flag; the pencil identity holds on every line;
+Lemma 3.2 holds on every homogeneous line; both inequalities of Proposition 3.3 hold, and equality holds
+exactly when a homogeneous line exists: 10 equality flags on the PG(3, 3) x = 5 class and on its complement, 96 on the PG(3, 5) x = 10 class and on the x = 10 type (4) class, 0 on x = 12, 26 on x = 13 and on its complement (matching homogeneous counts in each case; \texttt{records/\allowbreak fresh\_\allowbreak ids\_\allowbreak output.\allowbreak txt}). \texttt{checks/\allowbreak spotchecks.\allowbreak py} re-derives the type-(4) value lists for primes $\le$ 53 (10, 16 at
+q = 5; 52, 65, 105, 118 at q = 13; 85, 205 at q = 17; 261, 581 at q = 29; 533, 1149 at q = 41; none at
+q = 7, 11, 19, 23, 31, 37, 43, 47, 53), the prime orders of PGL(4, 7) and PGL(4, 9), the Section 7.1
+exclusions, the Section 7.2 order-41, order-5, biaxial-involution and order-13/7 case lists. The three
+order-7 planar prechecks were re-run on cubes 0--149 only, for x = 36 and x = 37, and reproduce the shipped survivor
+lists exactly (the elimination totals over all 9 438 are records of the original search); the q = 17 two-sided pencil precheck (one cube) reproduces 136 of 19 448 survivors with
+the same prune counts (18 700 and 612).
+
+\hypertarget{certificates}{%
+\subsection{Certificates}\label{certificates}}
+
+The certificate kit was run with RoundingSat and the VeriPB checker (version 2.0 proof format) on the
+compute host. One format fix was needed: the kit's OPB header is the old format, while the current
+RoundingSat requires \texttt{\#variable=\ N\ \#constraint=\ C\ \#equal=\ E\ intsize=\ S} and counts each equality as two
+inequalities; the runner rewrites the header to \texttt{\#constraint=\ 2M} (M the number of equality lines),
+verified on a small instance. Every verified instance has an OPB whose refutation was checked by VeriPB (\texttt{VERIFIED});
+instances not verified either timed out (\texttt{TIMEOUT}) or were not reached or untried, and are not certified.
+The header text read by both programs is \texttt{*\ \#variable=\ N\ \#constraint=\ 2M\ \#equal=\ 0\ intsize=\ 64}, where M is
+the number of equality lines and each equality is read as two inequalities. Table 2 gives the outcome;
+per-instance sha256 of the OPB text and the outcome are in \texttt{records/cert\_runs/\textless{}family\textgreater{}/receipt.tsv} (seven
+families). For q = 17 only probes of single instances were run (\texttt{records/\allowbreak cert\_\allowbreak runs/\allowbreak probes.\allowbreak log}: one
+\texttt{q17\_x85\_1s} instance, TIMEOUT 90 s; one instance of \texttt{q17\_x85\_2s\_solver}, UNSAT in 3 s, no certificate);
+the kit's two second-stage q = 17 families --- \texttt{q17\_x85\_2s} (the 19 448 choices of the split of cube 12)
+and \texttt{q17\_x85\_2s\_solver} (the 136 choices surviving the pencil checks) --- were generated by the kit but
+not run for certificates and are not rows of Table 2.
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+claim
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+instances
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verified UNSAT
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+not certified
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{q9\_biax\_x36} & CR 8.1, biaxial involution x = 36 & 2 & 2 & 0 \\
+\texttt{q9\_ord13} & CR 8.1, order 13 & 4 & 0 & 4 (TIMEOUT 3 600 s) \\
+\texttt{q9\_c2\_x37} & CR 8.1, order 5 type (C2), x = 37 & 1 & 0 & 1 (TIMEOUT 3 600 s) \\
+\texttt{q13\_x52} & CR 8.3, PG(3, 13), x = 52 & 13 & 4 & 8 TIMEOUT 180 s, 1 not reached \\
+\texttt{q13\_torus} & CR 8.4, PG(3, 13), torus & 8 & 3 & 5 not verified (run stopped) \\
+\texttt{q9\_ord7\_x36} & CR 8.2, order 7, x = 36 & 9 438 (8 823 precheck-eliminated; 615 solver subproblems) & 40 & 10 timed out, 565 not run \\
+\texttt{q9\_ord7\_x37} & CR 8.2, order 7, x = 37 & 9 438 (8 345 precheck-eliminated; 1 093 solver subproblems) & 28 & 8 timed out, 1 057 not run \\
+\texttt{q17\_x85\_1s} & CR 8.3, PG(3, 17), x = 85 & 98 & 0 & 1 TIMEOUT 90 s, 97 untried \\
+\end{longtable}}
+
+Table 2: Certificate outcomes. Where a family is not fully verified, the computational result keeps the
+label solver result in Table 3; the verified instances are certified refutations of their own subproblems.
+The q = 17 row is the 98 one-sided instances only; the 136 second-stage instances of Computational
+result 8.3 are not among them (they were not run for certificates), so that result rests on the solver
+runs and on the pencil checks that reduce the 19 448 choices to the 136. A VeriPB check certifies an
+encoded subproblem; it does not check that the encoding represents the geometry or that the enumerated
+subproblems are exhaustive.
+
+Accordingly: \textbf{the biaxial-involution part of Computational result 8.1 is certified} (2/2 instances:
+two refutations checked by VeriPB, conditional on the encoding and on the orbit enumeration that leaves
+these two configurations); the
+order-13 and type-(C2) parts of 8.1, as well as Computational results 8.2, 8.3 and 8.4, remain solver
+results (certified in part: the listed verified subproblems only). No claim of Section 8 is certified in
+full except that one case of 8.1. A splitting experiment (a split on the first line-orbit variable of one
+order-13 instance closed one half immediately; the other half stayed hard) and solver-option trials on one
+order-7 instance did not change the picture: the non-immediate instances are hard for proof-logging
+pseudo-Boolean search. Splitting is a sound case-split, but no split tree was completed.
+
+\hypertarget{labels-table-3}{%
+\subsection{Labels --- Table 3}\label{labels-table-3}}
+
+{\scriptsize\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Theorem 1.1(a),(b); 1.2(a),(b) & prose \\
+Theorem 1.3(a) & Lean (the congruence \texttt{d4\_dvd}: r divides x) + prose \\
+Theorem 1.3(b) & prose (orbits); Lean auxiliary fact r $\nmid$ q+1: \texttt{d3\_not\_dvd\_q1} \\
+Theorem 1.3(c), end & prose \\
+Lemma 2.1; Proposition 2.2(a)--(e) & Lean (for classes given by the row-space characterisation {[}Pe91{]}) \\
+Lemma 3.2 & Lean (the two equations); prose (sum-of-two-squares consequence) \\
+Definition 3.1 & definition (inventory entry, not a claim) \\
+Remark 2.3 & prose \\
+Proposition 3.3 & Lean (both inequalities); prose (equality case) \\
+Remark 3.4 & solver result \\
+Lemma 3.5; Theorems 4.1--4.3, 4.5; Corollary 4.6; Remarks 4.4, 4.7 & prose \\
+Lemma 5.1 & Lean \\
+Theorem 5.2; Lemma 5.3; Theorem 5.4; Remark 5.5 & prose \\
+Lemma 6.1; Theorems 6.4, 6.5; Corollary 6.6 & prose \\
+Theorem 6.2 & Lean (the congruence \texttt{d4\_dvd}: r divides x) + prose \\
+Theorem 6.3 & prose (orbits, flag congruences); auxiliary fact r $\nmid$ q+1: Lean \texttt{d3\_not\_dvd\_q1}, not a statement of the theorem \\
+Section 7.1 & prose (reproducing part of {[}B7a{]} by hand) \\
+Section 7.2; Table 1 & prose + solver results as marked ({[}B-aff{]}, CR 8.1, CR 8.2) \\
+Computational result 8.1 & certified computation (biaxial part, 2/2, conditional on the encoding and the orbit enumeration); solver result (order 13, C2) \\
+Computational results 8.2, 8.3, 8.4 & solver results (certified in part, Table 2) \\
+Precheck eliminations of Computational results 8.2, 8.3 (8 823, 8 345; 18 700, 612) & checked computation (partial re-run: cubes 0--149, one q = 17 cube); record of the original search for the rest \\
+Section 8.3 checks & checked computation (identities, re-run); record of the original search for the rest (not re-run) \\
+\texttt{CLPG3Q/\allowbreak Model.\allowbreak lean}: \texttt{pg2}, \texttt{pg2Empty}, \texttt{pg2Star}; \texttt{exists\_proj3}, \texttt{exists\_class}, \texttt{pg2Star\_x}, \texttt{pg2Star\_line}, \texttt{exists\_star\_class} & Lean (concrete PG(3, 2) model, empty class and star class; the structures are inhabited, by an empty and by a non-empty class) \\
+Section 9 open problems & open \\
+\end{longtable}}
+
+Table 3: Labels. What is not formalised: every statement quantifying over collineations or over an
+arbitrary class of PG(3, q), the equality case of Proposition 3.3, and everything labelled solver result,
+checked computation, prose or open. The Lean module is the arithmetic of an abstract incidence model, not
+the geometry of PG(3, q). What was not re-run: the CP-SAT searches behind Section 8 (their logs are
+shipped), the symbolic algebra checks of Section 8.3, the exhaustive searches of Theorems 4.3/4.5 beyond
+the spot checks of Section 10.2.
+
+\hypertarget{prior-art}{%
+\section{Prior art}\label{prior-art}}
+
+The prior-art gate was run on a frozen claim sheet of 44 rows before the formalisation and the fresh checks
+were started. The sources searched on 20 December 2026 were: the arXiv API (\texttt{all:"Cameron-Liebler"}, 33
+records, newest 2608.11993), the full text of Ihringer's survey {[}Ihr24{]} (searched by keyword: the only
+``collineation'' is a reference title, ``stabilizer'' occurs only for the prescribed groups of the known
+constructions), arXiv abstracts 1803.10442, 1807.09118 and 1707.01878, OpenAlex (\texttt{Cameron-Liebler} in title
+or abstract: 68 works, plus keyword searches for collineation, automorphism, stabilizer, involution,
+unipotent, elation, homology and spread; no prior restriction theorem), the author's own Zenodo records {[}B7a{]}, {[}B7c{]}, {[}B9{]} and the manuscript {[}B-aff{]} (no persistent identifier), GitHub repository search (nine repositories, all of them the author's own
+or one GAP enumeration program), Mathlib at the pinned toolchain (no occurrence of Cameron or Liebler) and a
+general web search.
+
+Verdicts: 34 rows \texttt{NONE-FOUND}, 8 \texttt{EXISTS-PARTIAL}, 2 \texttt{EXISTS-FULL}. The \texttt{EXISTS-FULL} rows are (i)
+Remark 2.3, whose congruence is a weak form of the Gavrilyuk--Metsch modular equality {[}GM14{]}, and (ii) the
+PG(3, 7) hand restrictions of Section 7.1, which reproduce by hand the computer-assisted results of {[}B7a{]}
+and use the x = 16 exclusion of {[}B7c{]}; both are presented as citations in the text and no priority is
+claimed. The \texttt{EXISTS-PARTIAL} rows are the flag formula and the row-space characterisation {[}Pe91{]}, the
+affine analogues of Lemma 2.1, the pencil identity (its square-sum form is the pattern identity of
+{[}GMP18, Proposition 2.2(d){]}, which the gate's arXiv query did not reach), the biaxial-homology congruence and Table 1 in
+{[}B-aff{]}, the order-13 agreement with {[}B9{]}, the Drudge classification of PG(3, 3) {[}Dr99{]}, and the
+construction papers {[}BD99, CP19, FMX15, DDMR16, FMRXZ21{]}, which prescribe stabilising groups rather than
+restrict them.
+
+What the paper may claim is therefore: as far as the sources searched show, the integer potentials k, t and the potential form of the pencil identity (Proposition 2.2) --- Lemma 2.1 (the weights, the flag formula and the line sums) is the known starting point {[}Pe91, Dr99{]} and is not claimed as new, and the square-sum form of Proposition 2.2(e) is, in pattern variables, the identity of {[}GMP18, Proposition 2.2(d){]} (not claimed as new; the potential form and the uses made of it are what was not found) --- the homogeneous-line equations (Lemma 3.2), the
+second-moment inequality (Proposition 3.3), the fixed-pencil lemma (Lemma 3.5), the collineation theorems
+of Sections 4 and 6 (Theorems 4.1--4.3, 4.5, Corollary 4.6, Theorems 6.2--6.5, Corollary 6.6), the transversal
+lemma (Lemma 5.1) and the full-homology argument (Lemma 5.3, Theorem 5.4) have no counterpart in the
+literature found. On a fixed line $\ell$, putting c = $\chi$($\ell$), K = $\Sigma$\_\{P$\in$$\ell$\} k\_P and T = $\Sigma$\_\{$\pi$$\supset$$\ell$\} t\_$\pi$, one has $\Sigma$\_\{P,$\pi$\}(p(P,$\pi$) $-$ c)$^{2}$ = (q+1)($\Sigma$ k\_P$^{2}$ + $\Sigma$ t\_$\pi$$^{2}$) + 2KT $-$ 2c(q+1)(K + T) + (q+1)$^{2}$c$^{2}$, and K, T are fixed by Proposition 2.2(b); thus a line-pattern square-sum identity over the same flags and the pencil square-sum identity determine each other algebraically. The line-pattern square-sum identity is the identity of {[}GMP18, Proposition 2.2(d){]}; the substitution from Proposition 2.2(b),(e) is reversible, so Proposition 2.2(e) is an equivalent potential formulation of that identity, with its own proof. We claim no priority over the identity, and no priority beyond the not-found statement for the applications (Lemma 3.2, Proposition 3.3) made of it.
+
+Coverage limits: zbMATH, MathSciNet and Google Scholar were not queried; OpenAlex and arXiv stood in for
+them, so a journal article without an arXiv or OpenAlex record could be missed. The arXiv API query
+returned the 33 newest matching records only; an older record can be missed (the pattern identity of
+{[}GMP18{]} was added after the gate and was not in its search record). Earlier scouts found no
+Cameron--Liebler development in the AFP, HOL Light, Rocq, Mizar or Metamath libraries; they were not
+re-crawled. GitHub code search was limited to public repositories and repository search to names. The
+Diophantine conditions of Theorems 1.1(b) and 4.5 were searched by phrase only.
+
+\hypertarget{acknowledgements-and-use-of-ai}{%
+\section{Acknowledgements and use of AI}\label{acknowledgements-and-use-of-ai}}
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python
+checking scripts, to run the prior-art searches, the numerical checks and the verification
+battery, and to draft this paper. The research idea, the choice of problem and the
+direction of the work were the author's, and the assistant worked under the author's
+direction throughout. The author reviewed the paper, checked each numbered statement
+against its informal counterpart by hand, and takes responsibility for all content. Every
+formalised statement is checked by the Lean kernel; where a numbered result has no Lean
+formalisation, the paper says so in its verification section.
+
+\hypertarget{references}{%
+\clearpage
+\section*{References}
+\small\label{references}}
+
+\begin{itemize}
+\tightlist
+\item
+  J. Bald, \emph{Cameron--Liebler line classes in PG(3, 7) at x = 18, 21, 24}, Zenodo, 2026, doi:10.5281/zenodo.24810796. {[}B7a{]}
+\item
+  J. Bald, \emph{Cameron--Liebler line classes of PG(n, 7) and PG(n, 8): exact certificates and a Lean 4 arithmetic core}, Zenodo, 2026, doi:10.5281/zenodo.25093408. {[}B7c{]}
+\item
+  J. Bald, \emph{Affine two-intersection sets and the q = 9 Cameron--Liebler classes in PG(n, 9), n $\ge$ 4: a machine-checked reduction}, Zenodo, 2026, doi:10.5281/zenodo.25171313. {[}B9{]}
+\item
+  J. Bald, \emph{Collineations of affine Cameron--Liebler line classes}, manuscript, 2026; no persistent identifier (cited for the affine exclusions of orders 7 and 13). {[}B-aff{]}
+\item
+  J. D'haeseleer, J. Mannaert, L. Storme, A. Švob, \emph{Cameron--Liebler line classes in AG(3, q)}, Finite Fields Appl. 67 (2020) 101706. {[}DMSS20{]}
+\item
+  K. Drudge, \emph{On a conjecture of Cameron and Liebler}, European J. Combin. 20 (1999) 263--269. {[}Dr99{]}
+\item
+  A. A. Bruen, K. Drudge, \emph{The construction of Cameron--Liebler line classes in PG(3, q)}, Finite Fields Appl. 5 (1999) 35--45. {[}BD99{]}
+\item
+  P. J. Cameron, R. A. Liebler, \emph{Tactical decompositions and orbits of projective groups}, Linear Algebra Appl. 46 (1982) 91--102. {[}CL82{]}
+\item
+  A. Cossidente, F. Pavese, \emph{Cameron--Liebler line classes of PG(3, q) admitting PGL(2, q)}, J. Combin. Theory Ser. A (2019); arXiv:1807.09118. {[}CP19{]}
+\item
+  A. Cossidente, F. Pavese, \emph{New Cameron--Liebler line classes with parameter (q$^{2}$ + 1)/2}, J. Algebraic Combin. (2018); arXiv:1707.01878. {[}CP18{]}
+\item
+  J. De Beule, J. Demeyer, K. Metsch, M. Rodgers, \emph{A new family of tight sets in Q$^{+}$(5, q)}, Des. Codes Cryptogr. 78 (2016) 655--678. {[}DDMR16{]}
+\item
+  T. Feng, K. Momihara, Q. Xiang, \emph{Cameron--Liebler line classes with parameter x = (q$^{2}$ $-$ 1)/2}, J. Combin. Theory Ser. A 133 (2015) 307--338. {[}FMX15{]}
+\item
+  T. Feng, K. Momihara, M. Rodgers, Q. Xiang, H. Zou, \emph{Cameron--Liebler line classes with parameter x = (q + 1)$^{2}$/3}, Adv. Math. 385 (2021). {[}FMRXZ21{]}
+\item
+  A. L. Gavrilyuk, I. Matkin, \emph{Cameron--Liebler line classes in PG(3, 5)}, J. Combin. Des. 26 (2018); arXiv:1803.10442. {[}GM18{]}
+\item
+  A. L. Gavrilyuk, I. Matkin, T. Penttila, \emph{Derivation of Cameron--Liebler line classes}, Des. Codes Cryptogr. 86 (2018) 231--236; arXiv:1609.03774. {[}GMP18{]}
+\item
+  A. L. Gavrilyuk, K. Metsch, \emph{A modular equality for Cameron--Liebler line classes}, J. Combin. Theory Ser. A 127 (2014) 224--242. {[}GM14{]}
+\item
+  F. Ihringer, \emph{A survey of Cameron--Liebler sets and low degree Boolean functions in Grassmann graphs}, arXiv:2411.16288. {[}Ihr24{]}
+\item
+  K. Metsch, \emph{The non-existence of Cameron--Liebler line classes with parameter 2 \textless{} x $\le$ q}, Bull. Lond. Math. Soc. 42 (2010) 991--996. {[}Me10{]}
+\item
+  K. Metsch, \emph{An improved bound on the existence of Cameron--Liebler line classes}, J. Combin. Theory Ser. A 121 (2014) 89--93. {[}Me14{]}
+\item
+  T. Penttila, \emph{Cameron--Liebler line classes in PG(3, q)}, Geom. Dedicata 37 (1991) 245--252. {[}Pe91{]}
+\item
+  J. De Beule, J. Mannaert, \emph{A modular equality for Cameron--Liebler line classes in projective and affine spaces of odd dimension}, Finite Fields Appl. (2022); arXiv:2110.09330. {[}BM22{]}
+\end{itemize}
+
+\end{document}

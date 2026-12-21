@@ -1,0 +1,8 @@
+q=7 ord7 unip(3,1) x=18: INFEASIBLE (414 orbits, 96.9s)
+q=7 ord7 unip(3,1) x=21: INFEASIBLE (414 orbits, 0.3s)
+q=7 ord7 unip(3,1) x=24: UNKNOWN (414 orbits, 300.1s)
+q=7 ord7 unip(3,1) x=25: OPTIMAL (414 orbits, 4.9s)
+q=7 ord7 unip(4) x=18: INFEASIBLE (408 orbits, 0.1s)
+q=7 ord7 unip(4) x=21: INFEASIBLE (408 orbits, 0.2s)
+q=7 ord7 unip(4) x=24: INFEASIBLE (408 orbits, 0.1s)
+q=7 ord7 unip(4) x=25: INFEASIBLE (408 orbits, 0.1s)

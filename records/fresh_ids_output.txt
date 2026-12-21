@@ -1,0 +1,8 @@
+class_q3_x5.json (self): q=3 x=5 lines=65 flags=520 true_flags=460 eq_low=10 hom_low=10 eq_high=10 hom_high=10 failures=0
+class_q3_x5.json (complement): q=3 x=5 lines=65 flags=520 true_flags=460 eq_low=10 hom_low=10 eq_high=10 hom_high=10 failures=0
+class_q5_x10.json (self): q=5 x=10 lines=310 flags=4836 true_flags=4516 eq_low=96 hom_low=96 eq_high=0 hom_high=0 failures=0
+class_q5_x10_type4.json (self): q=5 x=10 lines=310 flags=4836 true_flags=4516 eq_low=96 hom_low=96 eq_high=0 hom_high=0 failures=0
+class_q5_x12.json (self): q=5 x=12 lines=372 flags=4836 true_flags=4557 eq_low=0 hom_low=0 eq_high=0 hom_high=0 failures=0
+class_q5_x13.json (self): q=5 x=13 lines=403 flags=4836 true_flags=4446 eq_low=26 hom_low=26 eq_high=26 hom_high=26 failures=0
+class_q5_x13.json (complement): q=5 x=13 lines=403 flags=4836 true_flags=4446 eq_low=26 hom_low=26 eq_high=26 hom_high=26 failures=0
+ALL PASSED

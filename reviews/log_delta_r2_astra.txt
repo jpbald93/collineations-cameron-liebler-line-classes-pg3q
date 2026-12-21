@@ -1,0 +1,1 @@
+ok: gpt-6.2-astra -> PaperCLPG3Q/reviews/DELTA_R2_ASTRA.md (6660 chars, 62s) usage={'prompt_tokens': 24521, 'completion_tokens': 3528, 'total_tokens': 28049, 'prompt_tokens_details': {'cached_tokens': 0}}

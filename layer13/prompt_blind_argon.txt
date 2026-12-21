@@ -1,0 +1,61 @@
+You are given a short mathematical text taken from a paper on Cameron-Liebler line classes. Read ONLY the text below; read nothing else and use no external source.
+
+Your task: write a single self-contained Lean 4 file (Lean 4.25.0 with Mathlib) that restates, as formal statements, the numbered items of the text: Lemma 2.1, Proposition 2.2(a)-(e), Lemma 3.2, Proposition 3.3. Use your own Lean definitions for the objects in the text (an abstract structure carrying the needed incidence and counting data is fine; or finite types and functions, whichever you find faithful). Do not attempt proofs: end every statement with `:= by sorry`. Each statement must be named `blind_1`, `blind_2`, ... in the order Lemma 2.1, Proposition 2.2(a), (b), (c), (d) [both halves], (e) [first form], (e) [second form], Lemma 3.2 [both cases], and Proposition 3.3 [both inequalities], and preceded by a comment line naming the item. Do not mention any paper, author, or code repository. Reply with the Lean code block only, then one short paragraph listing any ambiguity you had to resolve.
+
+TEXT:
+
+Collineations of Cameron-Liebler line classes of PG(3, q): definitions and the potential identities.
+
+Let L be a Cameron-Liebler line class of PG(3, q) with parameter x: a set of lines meeting every line
+spread in exactly x lines. Write chi(l) = 1 if the line l lies in L and 0 otherwise; s_P = the number
+of class lines through the point P; n_pi = the number of class lines in the plane pi; p(P, pi) = the
+number of class lines through P in pi for a flag (P, pi); N0 = q^2 + q + 1. The characteristic vector
+chi lies in the row space of the point-line incidence matrix, so there are rational weights w_P with
+chi(l) = sum_{P in l} w_P for every line l.
+
+Lemma 2.1. w_P = (s_P - x)/(q(q+1)), sum_P w_P = x, and sum_{P in pi} w_P = n_pi/(q+1) for every plane
+pi. For a flag (P, pi), p(P, pi) = (s_P + n_pi - x)/(q+1), and for a line l,
+sum_{P in l} s_P = (q+1)(x + q chi(l)) = sum_{pi contains l} n_pi.
+
+Proof. Summing chi over the lines through P gives s_P = (q^2 + q) w_P + W with W = sum_Q w_Q, and
+summing over all lines gives |L| = N0 W, so W = x. Summing over the lines of pi gives
+n_pi = (q+1) sum_{P in pi} w_P, and over the lines of pi through P it gives
+p(P, pi) = q w_P + sum_{Q in pi} w_Q. The last two equalities follow from the line equation and from
+sum_{pi contains l} sum_{Q in pi} w_Q = W + q sum_{Q in l} w_Q.
+
+The flag formula is Penttila's. Since p(P, pi) is an integer, s_P + n_pi = x (mod q+1) for every flag,
+and hence for every point P and plane pi. Fix an integer n_hat congruent to n_pi modulo q+1 and put
+
+  k_P = (s_P - x + n_hat)/(q+1),   t_pi = (n_pi - n_hat)/(q+1),   a = x - n_hat,   b = n_hat.
+
+These are integers; changing n_hat by q+1 shifts k by 1 and t by -1.
+
+Proposition 2.2. (a) p(P, pi) = k_P + t_pi for every flag (P, pi).
+(b) sum_{P in l} k_P = b + q chi(l) and sum_{pi contains l} t_pi = a + q chi(l) for every line l.
+(c) sum_{P in pi} k_P = (q+1) b + q t_pi and sum_{pi contains P} t_pi = (q+1) a + q k_P.
+(d) sum_{P in pi} (k_P + t_pi)^2 = n_pi (n_pi + q) for every plane pi, and dually
+    sum_{pi contains P} (k_P + t_pi)^2 = s_P (s_P + q) for every point P.
+(e) (Pencil identity.) For every line l,
+    (q+1) (sum_{pi contains l} t_pi^2 + sum_{P in l} k_P^2) = a(a+q) + b(b+q) + q(q+1)^2 chi(l).
+    Equivalently, sum_{pi contains l} n_pi^2 + sum_{P in l} (s_P - x)^2
+      = (q+1)^3 (x + q chi(l)) - (q+1) x (N0 - x).
+
+Proof. (a)-(c) are Lemma 2.1 rewritten. (d) counts ordered pairs of class lines of pi by their common
+point, using (a); the second statement is dual. For (e), chi = chi^2 gives, for every plane,
+n_pi = sum_{m in pi} (sum_{P in m} w_P)^2 = q sum_{P in pi} w_P^2 + n_pi^2/(q+1)^2, by Lemma 2.1.
+Summing over the q+1 planes through l, each point off l is counted once and each point of l is counted
+q+1 times. Inserting w_P = (s_P - x)/(q(q+1)), sum_P w_P^2 = (|L| - x^2)/(q^2 + q) (from the same
+computation over all lines) and sum_{pi contains l} n_pi = (q+1)(x + q chi(l)) gives the second form;
+substituting n_pi = b + (q+1) t_pi, s_P = a + (q+1) k_P and using (b) gives the first.
+
+Also homogeneous line (Definition 3.1). Let P in l contained in pi. The line l is homogeneous for
+(P, pi) if k is constant on the q points of l other than P and t is constant on the q planes through l
+other than pi.
+
+Lemma 3.2. If l is homogeneous for (P, pi), then
+  (s_P - x)^2 + (n_pi - x)^2 = q^2 x   if l is not in L,
+  (s_P - x - q)^2 + (n_pi - x - q)^2 = q^2 (q^2 + 1 - x)   if l is in L.
+
+Proposition 3.3. For every flag (P, pi): if p(P, pi) <= q, then
+(s_P - x)^2 + (n_pi - x)^2 <= q^2 x; if p(P, pi) >= 1, then
+(s_P - x - q)^2 + (n_pi - x - q)^2 <= q^2 (q^2 + 1 - x).

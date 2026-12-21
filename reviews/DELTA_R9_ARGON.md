@@ -1,0 +1,7 @@
+**Verdict: accept** — All findings from the r8 review have been satisfactorily resolved, no earlier points have regressed, and no new errors or inconsistencies were introduced in r9.
+
+1. **D1 (F1: addressed).** Theorem 1.3 now explicitly states "a biaxial homology of odd prime order stabilising L, with axes ℓ₁, ℓ₂, forces x ≡ χ(ℓ₁) + χ(ℓ₂) (mod q + 1)" (and the preceding clause for fixed-point-free involutions already says "stabilises only classes with x ∈ {0, q² + 1}").
+2. **D2 (F2: addressed).** The setup sentence in Section 6 before Theorem 6.2 now reads "Let g ∈ PGL(4, q) have prime order r ∤ q(q − 1) and stabilise L, and let d = ord_r(q) ∈ {2, 3, 4}."
+3. **D3 (F3: addressed).** Theorem 6.4 now specifies "let A be the lift of g with A^r = I" (unique since $r \nmid q - 1$) and explicitly defines $B$ and $B'$ as companion matrices of irreducible quadratic factors of $x^r - 1$ over $\mathrm{GF}(q)$ with eigenvalues $\zeta, \zeta^q = \zeta^{-1}$ and $\det A = 1$.
+4. **D4 (F4: addressed).** The lead-in sentence of Section 7.2 now states "The prime orders in PGL(4, 9) are 2, 3, 5, 7, 13, 41, and for a class L with x ∈ {36, 37} the theorems above give:".
+5. **D5 (F5: addressed).** The proof of Lemma 3.2 now appends ", by the criterion that a positive integer is a sum of two squares exactly when every prime ≡ 3 (mod 4) occurs to an even power".

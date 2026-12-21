@@ -1,0 +1,37 @@
+LEANCHECK clpg3qlean Mon Dec 21 01:41:52 PM UTC 2026
+PASS (20 declarations, standard axioms only)
+ok flag_ineq_bound rejected
+ok moment_plane_value rejected
+ok moment_point_value rejected
+ok transversal_value rejected
+ok d4_conclusion rejected
+ok d3_conclusion rejected
+ALL 6 TAMPERING TESTS REJECTED
+2026-12-21 13:48:34 step2b 60/75
+2026-12-21 13:48:34 step2b 70/75
+2026-12-21 13:48:34 layer 8b: 0 witness links, 0 rejected claims
+2026-12-21 13:48:34 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 0 warnings in 2 files
+linter (scratch): 0 warnings in 0 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (20 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 2 of 2 files ok |
+| conclusion mutations (layer 4) | **149/153 rejected** (149 by error, 0 by timeout/heartbeat); 4 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 43 probed ok — no-hyp 32 |
+| satisfiability (layer 8) | 7/75 certified [2 with hypotheses, 0 hypothesis-free binders, 5 closed], 62 unresolved, 6 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 7/75 credited, 68 unresolved |
+| hypothesis ablation (layer 6) | 19 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 2 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 30 notions, 7 has-bridge, 23 NO-BRIDGE (see inventory.md) |
+
+mutation survivors (classify by hand): `q1ne` [lit0->1@17] own proof compiled; downstream errors at lines [720, 730, 758, 780, 810]; `q1ne` [lit1->2@12] own proof compiled; downstream errors at lines [720, 730, 758, 780, 810]; `pg2Star_x` [lit0->1@10] ; `pg2Star_line` [lit0->1@23] 
+
+satisfiability not certified (recorded as unresolved, not success): `mem_linesThrough` (unresolved), `mem_ptsOn` (unresolved), `mem_linesIn` (unresolved), `mem_ptsIn` (unresolved), `mem_planesThrough` (unresolved), `mem_flagLines` (unresolved), `card_ptsOn` (unresolved), `card_linesThrough` (unresolved), `card_linesIn` (unresolved), `card_ptsIn` (unresolved), `card_planesThrough` (unresolved), `card_planesOf` (unresolved), `card_flagLines` (unresolved), `card_flagLines'` (unresolved), `sum_lines_pts` (unresolved), `sum_chi_cast_linesThrough` (stmt-invalid), `card_lines_through_both` (unresolved), `s_eq` (stmt-invalid), `W_eq` (stmt-invalid), `w_eq` (stmt-invalid), `flag_formula` (stmt-invalid), `sum_s_ptsOn` (stmt-invalid), `q1ne` (unresolved), `n_eq` (unresolved), `w_plane_sum` (unresolved), `sum_s_ptsIn` (unresolved), `sum_n_planesOf` (unresolved), `card_planes_both` (unresolved), `sum_n_planesThrough` (unresolved), `dvd_of_flag` (unresolved)
+== REPORT /home/user/clpg3q/leancheck/reports/clpg3qlean_20261221_134152.md
+LEANCHECK DONE Mon Dec 21 01:58:08 PM UTC 2026

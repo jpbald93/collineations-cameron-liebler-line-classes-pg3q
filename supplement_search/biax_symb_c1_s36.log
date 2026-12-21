@@ -1,0 +1,4 @@
+x=37: 4 cubes
+   symmetry breaking: |stab A| = 1, |stab B| = 6 (mod scalars), 48 line permutations
+   sub nh=1 e=1 s=36: UNKNOWN 605.8s
+cube 1 (chi=10, A=[0, 1, 2, 4], B=[0, 1, 2]): UNKNOWN 606.5s (3782 orbits)

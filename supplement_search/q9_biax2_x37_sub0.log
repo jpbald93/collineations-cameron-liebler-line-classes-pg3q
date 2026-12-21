@@ -1,0 +1,22 @@
+x=37: 4 cubes
+   sub nh=0 e=0: INFEASIBLE 35.6s
+   sub nh=0 e=1: INFEASIBLE 32.7s
+   sub nh=1 e=0: INFEASIBLE 42.7s
+   sub nh=1 e=1: UNKNOWN 124.4s
+   sub nh=2 e=0: INFEASIBLE 30.4s
+   sub nh=2 e=1: INFEASIBLE 32.4s
+   sub nh=3 e=0: INFEASIBLE 31.1s
+   sub nh=3 e=1: INFEASIBLE 30.0s
+   sub nh=4 e=0: INFEASIBLE 31.8s
+   sub nh=4 e=1: INFEASIBLE 30.4s
+   sub nh=5 e=0: INFEASIBLE 27.5s
+   sub nh=5 e=1: INFEASIBLE 20.0s
+   sub nh=6 e=0: INFEASIBLE 20.4s
+   sub nh=6 e=1: INFEASIBLE 22.8s
+   sub nh=7 e=0: INFEASIBLE 20.8s
+   sub nh=7 e=1: INFEASIBLE 23.6s
+   sub nh=8 e=0: INFEASIBLE 23.0s
+   sub nh=8 e=1: INFEASIBLE 23.6s
+   sub nh=9 e=0: INFEASIBLE 24.6s
+   sub nh=9 e=1: INFEASIBLE 22.7s
+cube 0 (chi=10, A=[0, 1, 2, 3], B=[0, 1, 2]): UNKNOWN 650.4s (3782 orbits)

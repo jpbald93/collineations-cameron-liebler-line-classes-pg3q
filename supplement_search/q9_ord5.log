@@ -1,0 +1,5 @@
+ord5 C2 x=37 cube=None: INFEASIBLE (1494 line orbits, 0.8s)
+ord5 C1 x=36 cube=None: UNKNOWN (1494 line orbits, 300.4s)
+ord5 C1 x=37 cube=None: UNKNOWN (1494 line orbits, 300.5s)
+ord5 C3 x=36 cube=None: INFEASIBLE (1558 line orbits, 1.6s)
+ord2 fpf x=36 cube=None: UNKNOWN (3772 line orbits, 121.0s)

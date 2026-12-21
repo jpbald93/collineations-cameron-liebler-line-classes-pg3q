@@ -1,0 +1,2 @@
+attempt 1: HTTP 200 finish=STOP chars=4727 in 30s
+ok: gemini-4-argon -> REVIEW1_ARGON.md 4727 chars 30 s

@@ -1,0 +1,21 @@
+ord13 (ord_r(q)=4, no fixed subspace) x=10 [A: 13 does not divide x]: INFEASIBLE
+ord13 (ord_r(q)=4, no fixed subspace) x=12 [A: 13 does not divide x]: INFEASIBLE
+ord13 (ord_r(q)=4, no fixed subspace) x=14 [A: 13 does not divide x]: INFEASIBLE
+ord13 (ord_r(q)=4, no fixed subspace) x=16 [A: 13 does not divide x]: INFEASIBLE
+ord31 (ord_r(q)=3, fixes point+plane) x=10 [B]: INFEASIBLE
+ord31 (ord_r(q)=3, fixes point+plane) x=16 [B]: INFEASIBLE
+ord3 C3 diag(B,B) (GF(q^2)-scalar) x=10 [C3]: INFEASIBLE
+ord3 C3 diag(B,B) (GF(q^2)-scalar) x=12 [C3]: INFEASIBLE
+ord3 C3 diag(B,B) (GF(q^2)-scalar) x=13 [C3]: INFEASIBLE
+ord3 C3 diag(B,B) (GF(q^2)-scalar) x=14 [C3]: INFEASIBLE
+ord3 C3 diag(B,B) (GF(q^2)-scalar) x=16 [C3]: INFEASIBLE
+ord2 fixed-point-free (GF(q^2)-scalar) x=10 [fpf involution]: UNKNOWN
+ord2 fixed-point-free (GF(q^2)-scalar) x=12 [fpf involution]: UNKNOWN
+ord2 fixed-point-free (GF(q^2)-scalar) x=13 [fpf involution]: INFEASIBLE
+ord2 fixed-point-free (GF(q^2)-scalar) x=14 [fpf involution]: UNKNOWN
+ord2 fixed-point-free (GF(q^2)-scalar) x=16 [fpf involution]: UNKNOWN
+ord5 elation (2,1,1) x=10 [E: elation]: INFEASIBLE
+ord5 elation (2,1,1) x=12 [E: elation]: INFEASIBLE
+ord5 elation (2,1,1) x=13 [E: elation]: INFEASIBLE
+ord5 elation (2,1,1) x=14 [E: elation]: INFEASIBLE
+ord5 elation (2,1,1) x=16 [E: elation]: INFEASIBLE

@@ -1,0 +1,17 @@
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (20 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 1 of 1 files ok |
+| conclusion mutations (layer 4) | **141/143 rejected** (141 by error, 0 by timeout/heartbeat); 2 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 43 probed ok — no-hyp 27 |
+| satisfiability (layer 8) | 2/70 certified [2 with hypotheses, 0 hypothesis-free binders, 0 closed], 62 unresolved, 6 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 2/70 credited, 68 unresolved |
+| hypothesis ablation (layer 6) | 19 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 1 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 15 notions, 7 has-bridge, 8 NO-BRIDGE (see inventory.md) |
+
+mutation survivors (classify by hand): `q1ne` [lit1->2@12] own proof compiled; downstream errors at lines [720, 730, 758, 780, 810]; `q1ne` [lit0->1@17] own proof compiled; downstream errors at lines [720, 730, 758, 780, 810]
+
+satisfiability not certified (recorded as unresolved, not success): `mem_ptsOn` (unresolved), `mem_linesThrough` (unresolved), `mem_linesIn` (unresolved), `mem_ptsIn` (unresolved), `mem_planesThrough` (unresolved), `mem_flagLines` (unresolved), `card_ptsOn` (unresolved), `card_linesThrough` (unresolved), `card_linesIn` (unresolved), `card_ptsIn` (unresolved), `card_planesThrough` (unresolved), `card_planesOf` (unresolved), `card_flagLines` (unresolved), `card_flagLines'` (unresolved), `sum_lines_pts` (unresolved), `card_lines_through_both` (unresolved), `sum_chi_cast_linesThrough` (stmt-invalid), `s_eq` (stmt-invalid), `W_eq` (stmt-invalid), `w_eq` (stmt-invalid), `flag_formula` (stmt-invalid), `sum_s_ptsOn` (stmt-invalid), `q1ne` (unresolved), `n_eq` (unresolved), `w_plane_sum` (unresolved), `sum_s_ptsIn` (unresolved), `sum_n_planesOf` (unresolved), `card_planes_both` (unresolved), `sum_n_planesThrough` (unresolved), `dvd_of_flag` (unresolved)

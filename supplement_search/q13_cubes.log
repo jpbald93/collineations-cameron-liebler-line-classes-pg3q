@@ -1,0 +1,7 @@
+q=13 x=65 (s,n)=(169,78): 12 of 13 orbits through P0 in L; 1 cubes
+cube 0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: UNKNOWN 1803s (271 propagated fixings)
+q=13 x=52 (s,n)=(130,104): 9 of 13 orbits through P0 in L; 13 cubes
+cube 2 [0, 1, 2, 3, 4, 5, 6, 7, 10]: INFEASIBLE 5s (479 propagated fixings)
+cube 1 [0, 1, 2, 3, 4, 5, 6, 7, 9]: INFEASIBLE 5s (271 propagated fixings)
+cube 3 [0, 1, 2, 3, 4, 5, 6, 8, 9]: INFEASIBLE 5s (271 propagated fixings)
+cube 10 [0, 1, 2, 3, 4, 6, 7, 8, 11]: INFEASIBLE 5s (271 propagated fixings)
