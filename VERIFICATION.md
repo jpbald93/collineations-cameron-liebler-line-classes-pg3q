@@ -54,7 +54,7 @@ commit ed193b6) is carried in the harness copy `lc_audit.py` (`records/lc_audit_
 What the battery does not establish: layers 1–8 do not show that the Lean statements mean what the prose
 says; layer 10 (definition bridges) has no separate module (the abstract model's fields are the paper's
 notions, tied to its notation by defining lemmas); layer 11 (name/line anchors) is recorded in §10.1 of
-the paper; layer 12 is the review record; layer 13 is below.
+the paper; layer 12 is the review record; layers 13–15 are below.
 
 ## Layer 13 — blind re-formalization
 
@@ -105,3 +105,18 @@ comparison is by inspection, not a compiled second file, and is timeboxed to thi
 
 The CP-SAT searches behind Section 8 (the shipped logs are in `supplement_search/`); the symbolic algebra
 checks of §8.3; the exhaustive searches of Theorems 4.3/4.5 beyond the spot checks.
+
+## Layers 14 and 15 (2026-12-22)
+
+Run on the final r9 text (`PAPER.md` sha256 `622dfe04…`). `LAYER14.md` is the restatement audit: every
+numbered statement (Theorems 1.1–1.3, Lemmas 2.1, 3.2, 3.5, 5.1, 5.3, 6.1; Propositions 2.2(a)–(e),
+3.3; Corollaries 4.6, 6.6; Theorems 4.1–4.3, 4.5, 5.2, 5.4, 6.2–6.5; Remarks 2.3, 3.4, 4.4, 4.7, 5.5;
+Definition 3.1; §7.1–7.2 and Table 1; Computational results 8.1–8.4; §8.3) against its Lean declaration
+(`s_eq`, `W_eq`, `pot_*`, `moment_*`, `pencil_identity`, `homog_equation`, `flag_ineq`, `transversal_count`,
+`d4_dvd`, `d3_not_dvd_q1`, `fixed_pencil`, `biaxial_*`, `Model.lean`), the prose proof, the cited source or
+the deposited check, with the arithmetic recomputed (type-(4) list for primes ≤ 41, §7.1–7.2 residues and
+case lists, Lemma 5.4 discriminants, subproblem counts, equality-flag counts). `LAYER15_CLAIMS.md` is the
+claim-by-claim table from `GATE.md` (REFRAME, 44 rows: 34 `NONE-FOUND`, 8 `EXISTS-PARTIAL`, 2
+`EXISTS-FULL` — Remark 2.3 [GM14], §7.1 [B7a]/[B7c]; the pattern identity [GMP18, Prop. 2.2(d)] cited in
+the post-gate addendum). No mathematical finding; the Lean tree and the paper text are unchanged (the
+frozen §10 text names layers 1–9 and 10–13; adding 14–15 there would be a text edit and a PDF rebuild).
