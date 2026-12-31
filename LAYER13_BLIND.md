@@ -17,8 +17,7 @@ declarations).
 ## Stage 2 — blind writer
 
 Writer: **gemini-4-argon** (genspark-gemini-proxy, `generateContent`, thinkingBudget 8192), not the author
-and not a reviewer of this paper; given only the extract and told to read nothing else. Prompt
-`layer13/prompt_blind_argon.txt`; raw reply `reviews/BLIND_RESTATEMENT_ARGON.md`; timing
+and not a reviewer of this paper; given only the extract and told to read nothing else. Blind brief not archived; raw reply `reviews/BLIND_RESTATEMENT_ARGON.md`; timing
 `layer13/argon_times.txt` (44 s, 7 208 chars). The Sonnet-4 class model list was not used.
 
 The Lean block of the reply is `records/PaperCLPG3QBlind.lean` (12 statements `blind_1`–`blind_12`,
